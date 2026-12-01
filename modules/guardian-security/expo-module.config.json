@@ -1,0 +1,1 @@
+{"platforms":["android","apple"],"android":{"modules":["com.ciclope.security.GuardianSecurityModule","com.ciclope.security.GuardianUpdaterModule"]},"apple":{"modules":["GuardianSecurityModule"]}}

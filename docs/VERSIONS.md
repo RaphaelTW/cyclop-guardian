@@ -1,0 +1,51 @@
+# Versões resolvidas
+
+Registro local de 30/11/2026; versões instaláveis fixadas no package-lock.json.
+
+| Dependência direta | Versão instalada |
+|---|---|
+| @codedgar/puppertino | 2.0.0 |
+| @eslint/js | 10.0.1 |
+| @testing-library/react-native | 14.1.0 |
+| @types/jest | 30.0.0 |
+| @types/jsdom | 30.0.0 |
+| @types/node | 26.6.11 |
+| @types/react | 19.3.3 |
+| eslint | 10.16.0 |
+| eslint-plugin-react-hooks | 7.1.1 |
+| expo | 58.1.0 |
+| expo-build-properties | 58.0.12 |
+| expo-clipboard | 58.0.4 |
+| expo-constants | 58.0.16 |
+| expo-crypto | 58.0.9 |
+| expo-dev-client | 58.0.22 |
+| expo-document-picker | 58.0.5 |
+| expo-file-system | 58.0.15 |
+| expo-font | 58.0.12 |
+| expo-haptics | 58.0.8 |
+| expo-linking | 58.0.17 |
+| expo-local-authentication | 58.0.3 |
+| expo-notifications | 58.1.10 |
+| expo-router | 58.0.33 |
+| expo-screen-capture | 58.0.6 |
+| expo-sharing | 58.0.24 |
+| expo-splash-screen | 58.0.15 |
+| expo-status-bar | 58.0.5 |
+| expo-system-ui | 58.0.7 |
+| globals | 17.14.0 |
+| jest | 30.5.2 |
+| jest-expo | 58.0.16 |
+| jsdom | 26.1.0 |
+| prettier | 3.10.1 |
+| react | 19.3.0 |
+| react-dom | 19.3.0 |
+| react-native | 0.88.1 |
+| react-native-safe-area-context | 5.11.1 |
+| react-native-screens | 4.30.1 |
+| react-native-webview | 14.0.1 |
+| sharp | 0.35.6 |
+| typescript | 6.0.3 |
+| typescript-eslint | 8.74.0 |
+
+Nativo: Bouncy Castle 1.83, AndroidX Biometric 1.1.0, libsodium 1.0.22 (swift-sodium 0.12.0, commit 19d6edbb70bce36891993518cd399a043153007a).
+Ferramentas locais: Node 26.13.1, npm 12.0.2, JDK 17.0.21, Gradle 9.4.1, Kotlin 2.2.10, compileSdk 37, targetSdk 36, minSdk 30. Windows usa CMake 3.31.6; Linux/EAS mantém a versão do Expo. EAS CLI dos comandos: 27.11.0.

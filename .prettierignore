@@ -1,0 +1,11 @@
+node_modules
+.vendor
+modules/guardian-security/vendor
+assets/puppertino
+src/components/puppertino/bundle.ts
+src/constants/licenses.ts
+android
+ios
+dist
+coverage
+package-lock.json

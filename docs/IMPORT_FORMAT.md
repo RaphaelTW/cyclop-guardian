@@ -1,0 +1,13 @@
+# Importação TXT
+
+Três linhas por registro: nome, usuário/e-mail, senha. Uma linha **vazia** separa registros. Linhas vazias iniciais/finais são toleradas. Sem extensão ou extensão `.txt`, sem distinção de maiúsculas. Nome da extensão não substitui validação do conteúdo.
+
+UTF-8 estrito validado pela camada nativa antes de devolver a string ao JavaScript; BOM opcional somente no início; LF ou CRLF. CR isolado e NUL são rejeitados. U+FFFD é permitido quando realmente presente em um UTF-8 válido; bytes malformados nunca são silenciosamente substituídos. A senha é a terceira linha exata, inclusive espaços iniciais/finais, tabulações e Unicode. Uma senha só de espaços é válida. Uma senha com LF não cabe neste formato; use cadastro nativo ou backup .cguardian.
+
+Máximo: 2 MiB/2000 blocos, nome 200, usuário 1024, senha 4096, URL 2048, categoria 100 e notas 8192 unidades UTF-16. Os três últimos campos opcionais não existem no TXT legado. Campos obrigatórios vazios, blocos incompletos, linhas extras ou limites excedidos são reportados como inválidos; excesso total de bytes/blocos rejeita o arquivo.
+
+Prévia: apenas nomes e quantidades de válidos, inválidos e possíveis duplicados. Não apresenta login ou senha. Identidade de duplicidade é o par nome+usuário com comparação pt-BR sem distinção de maiúsculas; o nome é aparado somente para comparação e o usuário não perde espaços. Senhas nunca entram na identificação. A escolha padrão é ignorar; atualizar e manter ambas precisam de seleção explícita. Duplicidades dentro do próprio arquivo seguem a mesma política. Nenhum registro é gravado antes de confirmar e a mescla é atômica.
+
+O picker não solicita cópia adicional para cache. Android lê URI content/file por stream limitado; iOS usa acesso security-scoped e FileHandle limitado. O DocumentPicker iOS desta versão do Expo usa asCopy=true: cópias que o SO produzir no tmp/Inbox privado são removidas após leitura, erro ou cancelamento, e Inbox residual é limpa na próxima inicialização. A política não autoriza apagar o original de um provedor. Nenhuma cópia de plaintext é criada pela camada de cofre. A origem escolhida pode ser um provedor remoto do sistema, somente por ação do usuário; a importação não faz conexões próprias; apenas o atualizador utiliza o GitHub. O arquivo original continua exposto e sua remoção é responsabilidade do usuário. Um arquivo fora de provedores disponíveis offline pode exigir que o sistema o disponibilize primeiro.
+
+Somente [import-template.txt](../examples/import-template.txt) contém dados fictícios versionados. Arquivos reais e `teste` são ignorados e não devem ser abertos em verificações automáticas.
