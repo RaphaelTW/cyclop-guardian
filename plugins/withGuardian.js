@@ -12,6 +12,7 @@ module.exports = function withGuardian(config) {
       c.modResults.contents += `
 ${marker}
 react { extraPackagerArgs = ["--max-workers", "2"] }
+android.buildTypes.release.debuggable = false
 def guardianSigning = ['GUARDIAN_KEYSTORE_FILE', 'GUARDIAN_STORE_PASSWORD', 'GUARDIAN_KEY_ALIAS', 'GUARDIAN_KEY_PASSWORD'].collectEntries { [(it): System.getenv(it)] }
 if (guardianSigning.values().every { it }) {
     android.signingConfigs.create('guardianRelease') {
@@ -71,7 +72,7 @@ if (guardianSigning.values().every { it }) {
       fs.mkdirSync(release, { recursive: true });
       fs.writeFileSync(
         path.join(release, 'AndroidManifest.xml'),
-        '<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"><application android:debuggable="false" tools:replace="android:debuggable"/></manifest>',
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android"/>',
       );
       return c;
     },

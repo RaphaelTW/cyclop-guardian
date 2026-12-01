@@ -84,7 +84,13 @@ for (const manifest of manifests) {
   assert(text.includes('android.permission.INTERNET'), `Updater requires INTERNET: ${manifest}`);
   assert(text.includes('android.permission.REQUEST_INSTALL_PACKAGES'));
   assert(text.includes('android:allowBackup="false"'));
-  assert(text.includes('android:debuggable="false"'));
+  const xml = new JSDOM(text, { contentType: 'text/xml' });
+  const application = xml.window.document.querySelector('manifest > application');
+  assert(application, `Missing application: ${manifest}`);
+  const debuggable = application.getAttribute('android:debuggable');
+  // Android defaults an absent attribute to false; reject true and unresolved values.
+  assert(debuggable === null || debuggable === 'false', `Debuggable release: ${manifest}`);
+  xml.window.close();
 }
 console.log(
   `Static security checks passed; ${manifests.length} merged release manifest(s) inspected. No device leak claim is implied.`,

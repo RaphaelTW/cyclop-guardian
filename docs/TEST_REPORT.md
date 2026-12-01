@@ -43,3 +43,9 @@ O application ID Android foi fixado em com.ciclope.guardian. A distribuição ai
 Os testes novos cobrem versões estáveis, ordem semântica, ausência de APK, URL de outro repositório/domínio, HTTP, credenciais na URL, porta inesperada, digest e limite de tamanho. Verificação de assinatura real de APK e atualização v1→v2 preservando dados exigem dois APKs assinados e um aparelho; não foram declaradas aprovadas.
 
 Revisão final das dependências: override de glob atualizado para 14.0.6 após consulta ao aviso oficial GHSA-qxr8-q827-836c. npm audit voltou a reportar zero vulnerabilidades; isso não equivale a uma auditoria de segurança independente.
+
+## Correção do primeiro build APK — 01/12/2026
+
+O log enviado pelo responsável revelou bloqueio fatal HardcodedDebugMode no manifesto de release escrito pelo plugin. O plugin agora define release.debuggable=false no Gradle e deixa esse atributo ausente no manifesto, conforme a [regra oficial do Android Lint](https://googlesamples.github.io/android-custom-lint-rules/checks/HardcodedDebugMode.md.html). A checagem de segurança lê o elemento application e aceita apenas o atributo ausente (padrão false no Android) ou o literal false; valores true ou não resolvidos são rejeitados.
+
+Após regenerar o Android, :app:lintVitalRelease, :app:processReleaseMainManifest, :guardian-security:compileReleaseKotlin e :guardian-security:testDebugUnitTest concluíram com BUILD SUCCESSFUL em 13m50s. Foram repetidos assets, verify (88 testes em 9 suítes), Expo Doctor (20/20) e security:check (dois manifestos de release). Os 13 testes Kotlin passaram sem falhas. A verificação não utilizou a chave/senha de assinatura do responsável nem gerou um novo APK assinado. iOS e instalação em aparelho continuam não verificados.
