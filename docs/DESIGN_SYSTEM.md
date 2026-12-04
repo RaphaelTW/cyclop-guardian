@@ -18,3 +18,13 @@ As referências consultadas em 04/12/2026 foram puppertino.com, a cópia local P
 A identidade visual do ciclope permanece no ícone e na marca. Prompts de autenticação, compartilhamento, escolha de arquivos e instalação continuam pertencendo ao sistema operacional. Não se promete identidade pixel a pixel entre Android e iPhone: fontes e interfaces do sistema diferem.
 
 Foram geradas prévias isoladas de oito telas nos dois temas com fixtures fictícias e os componentes reais via React Native Web. Essas prévias não acessam um cofre nem substituem testes em Android/iOS. Validar contraste, escala de fonte, animações e acessibilidade em dispositivos antes da distribuição.
+
+## Material Thin e alertas — 2.2.3
+
+Referência: [Puppertino Materials](https://puppertino.com/docs/materials/), consultada em 04/12/2026. A preferência do mantenedor é Thin também nos alertas. `ThinMaterial` centraliza o preenchimento claro `rgba(246,246,246,0.48)` e escuro `rgba(0,0,0,0.20)`. Cartões/listas agrupadas e a cápsula de abas usam esse acabamento sobre superfícies locais; diálogos usam blur nativo com expo-blur e `systemThinMaterialLight/Dark`. Os CSS/JS originais Puppertino 2.0.0 permanecem intactos.
+
+O efeito nativo é uma aproximação visual do material da referência; a intensidade 65 do Expo não equivale a pixels CSS e não reproduz literalmente blur 30px/saturação 180%. No Android 12+ o blur usa um `BlurTargetView` irmão do diálogo e o método `dimezisBlurViewSdk31Plus`. Android anterior, Reduzir Transparência, contraste aumentado ou falha na leitura inicial de acessibilidade mantêm uma superfície opaca e legível. Preferências são reconsultadas ao retornar ao app. Não são criadas capturas de tela em arquivo para produzir o efeito.
+
+`AlertProvider` apresenta avisos em fila, usando `AppDialog`, com título 17, mensagem 13, cantos arredondados, divisores finos e ações azuis/vermelhas conforme o tema. Ações curtas podem ficar lado a lado; textos longos e fontes ampliadas usam uma coluna. Todo o conteúdo é rolável para manter ações acessíveis em telas baixas/fontes grandes. Voltar/cancelar não executa ações destrutivas; a área externa bloqueia toques e a acessibilidade da tela abaixo. Senhas e conteúdo copiado não aparecem nas mensagens.
+
+Avisos cobrem senha/usuário copiados, senha gerada copiada, Pix, erros de formulário/backup, confirmações de descarte/exclusão/restauração e todos os estados da atualização. O fluxo de atualização preserva a consulta explícita, o bloqueio antes do download e as verificações nativas do APK. Biometria, compartilhamento, seletor de arquivos, permissões e instalador continuam sendo interfaces do sistema.

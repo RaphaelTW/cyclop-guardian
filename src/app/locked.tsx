@@ -1,5 +1,6 @@
+import { useAlerts } from '@/providers/AlertProvider';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Image, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
@@ -9,6 +10,7 @@ import { importBackup } from '@/services/backup';
 import { Credential } from '@/domain/credential';
 
 export default function LockedScreen() {
+  const alerts = useAlerts();
   const { phase, reason, theme, unlock, restoreRecords, autoUnlockPending } = useGuardian();
   const [recovery, setRecovery] = useState(false);
   const [password, setPassword] = useState('');
@@ -41,16 +43,16 @@ export default function LockedScreen() {
               let text: string;
               try { text = await file.text(); } finally { try { file.delete(); } catch {} }
               setPreview(importBackup(text, password));
-            } catch (e) { Alert.alert('Recuperação', e instanceof Error ? e.message : 'Backup inválido.'); }
+            } catch (e) { alerts.alert('Recuperação', e instanceof Error ? e.message : 'Backup inválido.'); }
           }} />
           {preview ? <>
             <Label>{preview.length} credenciais no backup.</Label>
-            <Button title="Substituir cofre inacessível" danger onPress={() => Alert.alert('Confirmar restauração',
+            <Button title="Substituir cofre inacessível" danger onPress={() => alerts.alert('Confirmar restauração',
               'O cofre local inacessível será substituído pelo backup. Esta ação exige autenticação do dispositivo.', [
                 { text: 'Cancelar', style: 'cancel' },
                 { text: 'Restaurar', style: 'destructive', onPress: async () => {
                   try { await restoreRecords(preview); setPreview(null); setPassword(''); }
-                  catch { Alert.alert('Recuperação', 'Não foi possível restaurar o backup.'); }
+                  catch { alerts.alert('Recuperação', 'Não foi possível restaurar o backup.'); }
                 } },
               ])} />
           </> : null}

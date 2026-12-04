@@ -1,5 +1,6 @@
+import { useAlerts } from '@/providers/AlertProvider';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, BackHandler, Text, View } from 'react-native';
+import { BackHandler, Text, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { Button, Card, Field, Label, Screen, Toggle } from './UI';
@@ -9,6 +10,7 @@ import { defaultPasswordOptions, estimatedBits, generatePassword, PasswordOption
 import { copySensitive } from '@/services/clipboard';
 
 export function CredentialForm({ existing }: { existing?: Credential }) {
+  const alerts = useAlerts();
   const { records, replaceRecords, theme } = useGuardian();
   const [name, setName] = useState(existing?.name ?? '');
   const [username, setUsername] = useState(existing?.username ?? '');
@@ -27,11 +29,11 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
     favorite !== (existing?.favorite ?? false);
   const cancel = useCallback(() => {
     if (!dirty) { router.back(); return; }
-    Alert.alert('Descartar alterações?', 'Os dados não salvos serão perdidos.', [
+    alerts.alert('Descartar alterações?', 'Os dados não salvos serão perdidos.', [
       { text: 'Continuar editando', style: 'cancel' },
       { text: 'Descartar', style: 'destructive', onPress: () => router.back() },
     ]);
-  }, [dirty]);
+  }, [dirty, alerts]);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
       if (!dirty) return false;
@@ -42,7 +44,7 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
   const setOption = <K extends keyof PasswordOptions>(key: K, value: PasswordOptions[K]) =>
     setOptions(previous => ({ ...previous, [key]: value }));
   const make = () => { try { setGenerated(generatePassword(options)); }
-    catch (e) { Alert.alert('Gerador', e instanceof Error ? e.message : 'Opções inválidas.'); } };
+    catch (e) { alerts.alert('Gerador', e instanceof Error ? e.message : 'Opções inválidas.'); } };
   const save = async () => {
     const now = new Date().toISOString();
     const credential: Credential = { id: existing?.id ?? Crypto.randomUUID(), name, username,
@@ -50,13 +52,13 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
       notes: notes || undefined, favorite, createdAt: existing?.createdAt ?? now, updatedAt: now,
       passwordUpdatedAt: existing && existing.password === password ? existing.passwordUpdatedAt : now };
     try { validateCredential(credential); } catch (e) {
-      Alert.alert('Verifique os campos', e instanceof Error ? e.message : 'Dados inválidos.'); return;
+      alerts.alert('Verifique os campos', e instanceof Error ? e.message : 'Dados inválidos.'); return;
     }
     setSaving(true);
     try {
       await replaceRecords(existing ? records.map(x => x.id === existing.id ? credential : x) : [...records, credential]);
       router.replace('/(tabs)/vault');
-    } catch { Alert.alert('Erro', 'Não foi possível salvar no cofre.'); }
+    } catch { alerts.alert('Erro', 'Não foi possível salvar no cofre.'); }
     finally { setSaving(false); }
   };
   return <><Stack.Screen options={{ gestureEnabled: false }} /><Screen title={existing ? 'Editar senha' : 'Nova senha'} onBack={cancel}>
@@ -78,7 +80,11 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
       <Text style={{ color: theme.text, fontSize: 18 }}>{generated || '••••••••'}</Text>
       <Label muted>Força estimada: {estimatedBits(options)} bits</Label>
       <Button title="Gerar novamente" secondary onPress={make} />
-      <Button title="Copiar gerada" secondary onPress={() => { if (generated) copySensitive(generated); }} />
+      <Button title="Copiar gerada" secondary onPress={async () => {
+        if (!generated) return;
+        try { await copySensitive(generated); alerts.alert('Senha copiada', 'A área de transferência será limpa quando possível.'); }
+        catch { alerts.alert('Não foi possível copiar', 'Tente novamente.'); }
+      }} />
       <Button title="Utilizar senha" onPress={() => { if (generated) { setPassword(generated); setGenerator(false); setGenerated(''); } }} />
     </Card> : null}
     <Card><Field label="URL" value={website} onChangeText={setWebsite} autoCapitalize="none"

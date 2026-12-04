@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { Icon, IconName } from './Icon';
+import { ThinMaterial } from './Material';
 
 export type TabName = 'vault' | 'backup' | 'settings';
 const tabs: { name: TabName; title: string; icon: IconName; selectedIcon: IconName }[] = [
@@ -15,7 +16,7 @@ export function GuardianTabBar({ active, onNavigate, bottomInset = 0 }:
   const { theme } = useGuardian();
   return <View style={{ backgroundColor: theme.background, paddingTop: 8, paddingHorizontal: 20,
     paddingBottom: Math.max(12, bottomInset) }}>
-    <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 32, padding: 5,
+    <ThinMaterial accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 32, padding: 5,
       borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, backgroundColor: theme.surface,
       boxShadow: theme.dark ? '0 4px 18px rgba(0,0,0,0.25)' : '0 4px 18px rgba(0,0,0,0.06)' }}>
       {tabs.map(tab => {
@@ -30,6 +31,6 @@ export function GuardianTabBar({ active, onNavigate, bottomInset = 0 }:
           <Text style={{ color, fontSize: 10, fontWeight: '600' }}>{tab.title}</Text>
         </Pressable>;
       })}
-    </View>
+    </ThinMaterial>
   </View>;
 }

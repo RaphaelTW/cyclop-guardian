@@ -7,18 +7,26 @@ import { GuardianProvider, useGuardian } from '@/providers/GuardianProvider';
 import { UpdateProvider } from '@/providers/UpdateProvider';
 import LockedScreen from './locked';
 import { PrivacyGuard } from '@/components/guardian/PrivacyGuard';
+import { AlertProvider } from '@/providers/AlertProvider';
+import { MaterialProvider } from '@/components/guardian/Material';
 
 function Gate() {
-  const { phase, theme, poke, security, lock } = useGuardian();
-  return <PrivacyGuard captureProtection={security.captureProtection} backgroundColor={theme.background}
-    onProtectionError={lock}>
+  const { phase, theme, poke } = useGuardian();
+  return <>
     <StatusBar style={theme.dark ? 'light' : 'dark'} />
     <View onTouchStart={phase === 'UNLOCKED' ? poke : undefined} style={{ flex: 1 }}>
       {phase === 'UNLOCKED' ? <Stack screenOptions={{ headerShown: false }} /> : <LockedScreen />}
     </View>
+  </>;
+}
+
+function ProtectedApplication() {
+  const { theme, security, lock } = useGuardian();
+  return <PrivacyGuard captureProtection={security.captureProtection} backgroundColor={theme.background} onProtectionError={lock}>
+    <MaterialProvider><AlertProvider><UpdateProvider><Gate /></UpdateProvider></AlertProvider></MaterialProvider>
   </PrivacyGuard>;
 }
 
 export default function RootLayout() {
-  return <SafeAreaProvider><GuardianProvider><UpdateProvider><Gate /></UpdateProvider></GuardianProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><GuardianProvider><ProtectedApplication /></GuardianProvider></SafeAreaProvider>;
 }

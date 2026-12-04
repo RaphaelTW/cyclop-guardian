@@ -1,5 +1,34 @@
 # Relatório de testes
 
+## Preparação da release de código 2.2.3 — 04/12/2026
+
+Na revisão final para commit/tag/release, `npm run typecheck`, `npm run lint`, `git diff --check` e a suíte completa `npm test -- --silent` passaram: 14 suítes e 67 testes. A configuração Expo resolvida confirmou versão 2.2.3, Android versionCode 4, pacote com.ciclope.guardian e plataforma Android. As verificações de bundle, prebuild e compilação Kotlin da implementação estão registradas abaixo; a preparação da publicação alterou somente a documentação.
+
+O APK será gerado pelo mantenedor com o perfil production e anexado somente após validação do arquivo. A release de código v2.2.3 permanece sem APK e sem marcação latest até essa etapa; a última versão instalável permanece 2.2.2. iOS possui código nativo no repositório, mas ainda requer habilitação da plataforma, compilação e testes próprios.
+
+## Material Thin e alertas — 04/12/2026
+
+Preparado localmente como 2.2.3 / versionCode 4, junto com a tela de apoio. A versão publicada continua 2.2.2. Os avisos do aplicativo usam componentes nativos com o mesmo tema das telas; autenticação e instalação permanecem no sistema operacional.
+
+- `npm run typecheck` e `npm run lint`: passaram após os ajustes finais.
+- `npm test -- --silent`: 14 suítes / 66 testes passaram. Depois do ajuste final do aviso público de falha do navegador e da proteção contra callback repetido, foram executadas novamente as 4 suítes afetadas: 21 testes passaram. O catálogo atual contém 67 testes.
+- `npx expo prebuild --platform android --no-install`: passou; pacote com.ciclope.guardian, versão 2.2.3 e versionCode 4 conferidos.
+- `npx expo export --platform android --output-dir dist-check`: passou após os ajustes finais; bundle Hermes e recursos locais gerados. A lista nativa de módulos inclui `expo.modules.blur.BlurModule`.
+- `gradlew :guardian-security:compileDebugKotlin :app:compileDebugKotlin -PreactNativeArchitectures=x86_64 --max-workers=2 --no-daemon`: passou, com expo-blur integrado pelo mecanismo de módulos pré-compilados do SDK 58. Esta verificação compila o código Kotlin; não gera um APK assinado de produção nem executa testes em aparelho.
+- Prévia isolada com fixtures: 10 telas em claro/escuro, abrangendo Ajustes, Apoio, aviso de cópia, confirmação destrutiva e atualização. Inspeção visual de translucidez, ações e legibilidade; sem overflow horizontal em 320/390 px. Busca, favoritos, navegação, tema e preferência de captura continuam funcionando na prévia.
+
+`alerts.test.tsx` cobre fila, cancelamento/Voltar, confirmação explícita, interação com a tela abaixo, callback executado uma única vez inclusive após remoção do aviso, descarte ao bloquear/desmontar, recusa de resultados antigos após outro desbloqueio e avisos públicos sem dados privados. `materials.test.tsx` cobre Thin claro/escuro, Reduzir Transparência, contraste aumentado, fallback no Android 11, método de blur no Android 12, corridas nas preferências e retorno dos ajustes do sistema. `manualUpdates.test.tsx` cobre consulta somente manual, consentimento antes do download, bloqueio do cofre, passagem dos parâmetros de integridade, APK aprovado/rejeitado, instalação explícita e Agora não.
+
+As prévias via React Native Web aproximam o blur por CSS somente sobre dados fictícios; o aplicativo usa expo-blur nativo. Ainda é necessário conferir blur, TalkBack/VoiceOver, fonte ampliada, proteção de captura e fluxo do instalador em aparelhos Android/iOS. Nenhuma build assinada ou release nova foi publicada nesta etapa.
+
+## Apoio por Pix e repositório — próxima build 2.2.3
+
+Typecheck, lint e a suíte completa passaram: 12 suítes e 50 testes. O bundle Android foi gerado com `assets/images/donation-pix.svg` local; o prebuild também passou, com versão nativa 2.2.3 / versionCode 4 conferida.
+
+O QR foi decodificado offline do print fornecido pelo mantenedor; a chave no campo Pix corresponde à informada, o CRC confere e não há valor fixo. A representação SVG preserva integralmente o payload. Os testes decodificam o ativo em 248/300 px e conferem o hash do payload original. As prévias de tela em claro/escuro também foram decodificadas com o mesmo conteúdo, sem recursos remotos. Ajustes/Apoio foram inspecionados em 390 px e conferidos sem overflow horizontal em 320 px.
+
+Os testes cobrem cópia explícita da chave, falhas da área de transferência/navegador, bloqueio antes do link externo, destino fixo e ausência de ações automáticas ao montar a tela. Não houve transação bancária ou acesso a um cofre pessoal. O recurso depende de uma nova build de produção; esta revisão não publicou outro APK.
+
 ## Publicação do APK 2.2.2 — 04/12/2026
 
 O APK fornecido pelo mantenedor foi verificado com aapt e apksigner: com.ciclope.guardian, versionName 2.2.2, versionCode 3 e mesmo certificado SHA-256 da 1.1.0. Assinatura válida e ausência da flag application-debuggable. O SHA-256 local é `7ba83af60c5131ed9df6743f291aeb2393aa460b9b9b540fbd2b7864056fe366`, e o tamanho é 110.076.946 bytes.

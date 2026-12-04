@@ -33,6 +33,8 @@ Baixe o **APK 2.2.2** na [release publicada](https://github.com/RaphaelTW/cyclop
 > [!IMPORTANT]
 > O APK `ciclope-guardian-2.2.2.apk` e seu SHA-256 estão disponíveis na release marcada como mais recente. Pacote, versão, tamanho, hash e assinatura foram verificados; a assinatura corresponde à da 1.1.0 e o versionCode passou de 2 para 3. Faça um backup e mantenha a instalação existente para atualizar por cima.
 
+O código da [2.2.3](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v2.2.3) inclui alertas no estilo do aplicativo, material Thin e apoio opcional por Pix com QR Code local. Seu APK está em preparação; a release será marcada como mais recente após o arquivo assinado ser fornecido e verificado.
+
 ## 🛠️ Gerar o APK na Expo
 
 <details>

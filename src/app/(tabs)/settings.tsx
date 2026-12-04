@@ -1,5 +1,6 @@
+import { useAlerts } from '@/providers/AlertProvider';
 import React from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { Button, Card, Row, Screen, Section } from '@/components/guardian/UI';
@@ -9,15 +10,16 @@ import { useUpdates } from '@/providers/UpdateProvider';
 import { Icon } from '@/components/guardian/Icon';
 
 export default function SettingsScreen() {
+  const alerts = useAlerts();
   const { records, lock, theme, replaceRecords, themeChoice } = useGuardian();
   const { check, checking } = useUpdates();
   const appearanceName = themeChoice === 'Sistema' ? 'Automática' : themeChoice === 'Light' ? 'Clara' : themeChoice === 'Dark' ? 'Escura' : themeChoice;
-  const erase = () => Alert.alert('Excluir tudo?', 'Esta ação será permanente. Exporte um backup antes de continuar.', [
+  const erase = () => alerts.alert('Excluir tudo?', 'Esta ação será permanente. Exporte um backup antes de continuar.', [
     { text: 'Cancelar', style: 'cancel' },
     { text: 'Ver backup', onPress: () => router.push('/(tabs)/backup') },
     { text: 'Excluir tudo', style: 'destructive', onPress: async () => {
-      try { await stepUp(); await replaceRecords([]); Alert.alert('Cofre esvaziado'); }
-      catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
+      try { await stepUp(); await replaceRecords([]); alerts.alert('Cofre esvaziado'); }
+      catch { alerts.alert('Erro', 'Nenhuma alteração foi salva.'); }
     } },
   ]);
   return <Screen title="Ajustes">
@@ -36,7 +38,7 @@ export default function SettingsScreen() {
       <Row title="Segurança" icon="lock-closed" iconColor="#007AFF" last onPress={() => router.push('/settings/security')} />
     </Section>
     <Section title="Atualizações" flush footer="A consulta ao GitHub acontece somente quando você solicita.">
-      <Row title={checking ? 'Verificando…' : 'Verificar nova versão'} detail={Constants.expoConfig?.version ?? '2.2.2'}
+      <Row title={checking ? 'Verificando…' : 'Verificar nova versão'} detail={Constants.expoConfig?.version ?? '2.2.3'}
         icon="arrow-down-circle" iconColor="#34C759" last onPress={() => { if (!checking) void check(); }} />
     </Section>
     <Section title="Seus dados" flush footer="O cofre fica neste dispositivo. Exporte um backup para poder recuperá-lo.">
@@ -45,6 +47,7 @@ export default function SettingsScreen() {
       <Row title="Excluir todas as credenciais" icon="trash" iconColor="#FF3B30" danger last onPress={erase} />
     </Section>
     <Section flush>
+      <Row title="Apoiar o projeto" icon="heart" iconColor="#FF2D55" onPress={() => router.push('/settings/support')} />
       <Row title="Sobre o aplicativo" icon="information" iconColor="#8E8E93" last onPress={() => router.push('/settings/about')} />
     </Section>
     <Button title="Bloquear agora" icon="lock-closed-outline" secondary onPress={lock} />

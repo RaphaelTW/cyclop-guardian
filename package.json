@@ -1,6 +1,6 @@
 {
   "name": "ciclope-guardian",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.1.0",
@@ -9,6 +9,7 @@
     "@noble/hashes": "^2.4.0",
     "@scure/base": "^2.4.0",
     "expo": "~58.1.1",
+    "expo-blur": "~58.0.6",
     "expo-build-properties": "~58.0.12",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
@@ -53,6 +54,7 @@
     "eslint-import-resolver-typescript": "^3.10.1",
     "jest": "^30.5.2",
     "jest-expo": "~58.0.0",
+    "jsqr": "1.4.0",
     "prettier": "^3.10.2",
     "sharp": "^0.35.6",
     "typescript": "~6.0.3"

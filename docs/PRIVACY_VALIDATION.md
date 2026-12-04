@@ -6,7 +6,7 @@
 | --- | --- |
 | Sem comunicação automática com servidores | Removida a consulta de release após desbloqueio; consulta e download dependem de ações explícitas |
 | Sem anúncios, analytics, rastreadores, conta, login social, sincronização ou banco remoto | Nenhuma integração encontrada no código do aplicativo ou SDK correspondente identificado no lockfile; não equivale a auditoria de todo o binário |
-| Exceção de rede | Mantida somente a atualização manual pelas releases públicas de RaphaelTW/cyclop-guardian, conforme AGENTS.md |
+| Exceção de rede | Atualização manual pelas releases públicas; abertura explícita do repositório fixo em navegador externo após bloquear o cofre, conforme AGENTS.md |
 | Recursos locais no Puppertino | CSS original empacotado e cores provenientes dos temas internos |
 | CSP restritiva | Scripts, conexões, frames, objetos, formulários e alteração de base URI bloqueados; apenas CSS inline local e imagens data permitidos |
 | Navegação externa | Todas as URLs passam pelo callback, que só permite about:blank; sem fallback para abrir navegador ou outros apps |

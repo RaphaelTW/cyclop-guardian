@@ -3,6 +3,7 @@ import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInput
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { Icon, IconName } from './Icon';
+import { ThinMaterial } from './Material';
 
 export function Screen({ title, subtitle, children, scroll = true, action, onBack }:
   React.PropsWithChildren<{ title: string; subtitle?: string; scroll?: boolean; action?: React.ReactNode; onBack?: () => void }>) {
@@ -78,9 +79,8 @@ export function SearchField({ value, onChangeText }: { value: string; onChangeTe
 }
 
 export function Card({ children, flush = false }: React.PropsWithChildren<{ flush?: boolean }>) {
-  const { theme } = useGuardian();
-  return <View style={{ backgroundColor: theme.surface, borderRadius: 14, overflow: 'hidden',
-    padding: flush ? 0 : 16, gap: flush ? 0 : 14 }}>{children}</View>;
+  return <ThinMaterial style={{ borderRadius: 14,
+    padding: flush ? 0 : 16, gap: flush ? 0 : 14 }}>{children}</ThinMaterial>;
 }
 
 export function Section({ title, footer, children, flush = false }:
@@ -98,7 +98,7 @@ export function Row({ title, detail, onPress, icon, iconColor = '#007AFF', last 
   { title: string; detail?: string; onPress: () => void; icon?: IconName; iconColor?: string; last?: boolean; selected?: boolean; danger?: boolean }) {
   const { theme } = useGuardian();
   return <Pressable accessibilityRole="button" accessibilityState={selected ? { selected } : undefined}
-    onPress={onPress} style={({ pressed }) => ({ paddingLeft: 16, backgroundColor: pressed ? theme.secondarySurface : theme.surface })}>
+    onPress={onPress} style={({ pressed }) => ({ paddingLeft: 16, backgroundColor: pressed ? theme.secondarySurface : 'transparent' })}>
     <View style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingRight: 16,
       borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: theme.divider }}>
       {icon ? <View style={{ width: 30, height: 30, borderRadius: 7, backgroundColor: iconColor,

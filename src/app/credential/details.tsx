@@ -1,5 +1,6 @@
+import { useAlerts } from '@/providers/AlertProvider';
 import React, { useEffect, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Button, Card, Label, Screen } from '@/components/guardian/UI';
 import { useGuardian } from '@/providers/GuardianProvider';
@@ -7,6 +8,7 @@ import { stepUp } from '@/security/guardian';
 import { copySensitive } from '@/services/clipboard';
 
 export default function DetailsScreen() {
+  const alerts = useAlerts();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { records, replaceRecords, theme, security } = useGuardian();
   const item = records.find(x => x.id === id);
@@ -16,18 +18,22 @@ export default function DetailsScreen() {
   if (!item) return <Screen title="Credencial indisponível"><Button title="Voltar" onPress={() => router.back()} /></Screen>;
   const copyPassword = async () => { try { if (security.copyAuth) await stepUp();
       await copySensitive(item.password, security.clipboardSeconds * 1000);
-      Alert.alert('Senha copiada', 'A área de transferência será limpa quando possível.'); }
-    catch { Alert.alert('Não foi possível copiar', 'A autenticação foi cancelada.'); } };
+      alerts.alert('Senha copiada', 'A área de transferência será limpa quando possível.'); }
+    catch { alerts.alert('Não foi possível copiar', 'A autenticação foi cancelada.'); } };
   const show = async () => { try { if (security.revealAuth) await stepUp(); setVisible(true); } catch { setVisible(false); } };
-  const remove = () => Alert.alert('Excluir credencial?', `Excluir ${item.name} do cofre?`, [
+  const remove = () => alerts.alert('Excluir credencial?', `Excluir ${item.name} do cofre?`, [
     { text: 'Cancelar', style: 'cancel' }, { text: 'Excluir', style: 'destructive', onPress: async () => {
       try { await replaceRecords(records.filter(x => x.id !== item.id)); router.replace('/(tabs)/vault'); }
-      catch { Alert.alert('Erro', 'Não foi possível salvar a exclusão.'); }
+      catch { alerts.alert('Erro', 'Não foi possível salvar a exclusão.'); }
     } },
   ]);
   return <Screen title={item.name} onBack={() => router.back()}>
     <Card><Label muted>Usuário ou e-mail</Label><Label>{item.username}</Label>
-      <Button title="Copiar usuário" secondary onPress={() => copySensitive(item.username, security.clipboardSeconds * 1000)} /></Card>
+      <Button title="Copiar usuário" secondary onPress={async () => {
+        try { await copySensitive(item.username, security.clipboardSeconds * 1000);
+          alerts.alert('Usuário copiado', 'A área de transferência será limpa quando possível.'); }
+        catch { alerts.alert('Não foi possível copiar', 'Tente novamente.'); }
+      }} /></Card>
     <Card><Label muted>Senha</Label>
       <Text accessibilityLabel={visible ? 'Senha visível' : 'Senha oculta'}
         style={{ color: theme.text, fontSize: 18, letterSpacing: visible ? 0 : 3 }}>
@@ -44,7 +50,7 @@ export default function DetailsScreen() {
       {item.passwordUpdatedAt ? <Label muted>Senha alterada em {new Date(item.passwordUpdatedAt).toLocaleString('pt-BR')}</Label> : null}</Card>
     <Button title={item.favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'} secondary onPress={async () => {
       try { await replaceRecords(records.map(x => x.id === item.id ? { ...x, favorite: !x.favorite,
-        updatedAt: new Date().toISOString() } : x)); } catch { Alert.alert('Erro', 'Não foi possível salvar.'); }
+        updatedAt: new Date().toISOString() } : x)); } catch { alerts.alert('Erro', 'Não foi possível salvar.'); }
     }} />
     <Button title="Editar" onPress={() => router.push({ pathname: '/credential/edit', params: { id: item.id } })} />
     <Button title="Excluir credencial" danger onPress={remove} />

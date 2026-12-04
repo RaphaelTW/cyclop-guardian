@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.3 — 2026-12-04
+
+Release de código. APK de produção pendente de build e validação; a versão instalável mais recente permanece 2.2.2 até o novo artefato ser anexado.
+
+- Alertas nativos do aplicativo no mesmo estilo visual das telas, incluindo cópia, erros, exclusões, backup e atualização.
+- Material Thin inspirado no Puppertino nos cartões, barra inferior e alertas, com blur nativo nos diálogos e alternativa opaca para acessibilidade/dispositivos sem suporte.
+- Confirmações privadas vinculadas à tela e à sessão; bloqueio descarta avisos e callbacks pendentes. A janela de atualização passa a compartilhar a proteção de privacidade da interface.
+- Tela Apoiar o projeto em Ajustes e Sobre, com chave Pix pública, cópia explícita e QR Code local.
+- QR Code validado contra o print fornecido pelo mantenedor: mesma chave, payload preservado e CRC conferido, sem valor fixo.
+- Repositório público acessível pelo navegador após ação do usuário e bloqueio do cofre.
+- Android versionCode 4, preservando o pacote e os formatos do cofre/backup; a próxima build deve usar a assinatura da versão publicada.
+
 ## 2.2.2 — 2026-12-04
 
 Código e APK de produção publicados na release v2.2.2 em 04/12/2026, marcada como latest. Pacote, versão, SHA-256 e assinatura verificados; mesmo certificado da 1.1.0.

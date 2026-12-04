@@ -1,5 +1,6 @@
+import { useAlerts } from '@/providers/AlertProvider';
 import React, { useEffect, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -14,6 +15,7 @@ import { stepUp } from '@/security/guardian';
 
 type DuplicatePolicy = 'skip' | 'update' | 'keep';
 export default function BackupScreen() {
+  const alerts = useAlerts();
   const { records, replaceRecords, theme } = useGuardian();
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -33,7 +35,7 @@ export default function BackupScreen() {
     try { return await file.text(); } finally { try { file.delete(); } catch {} }
   };
   const exportFile = async () => {
-    if (password !== confirmation) { Alert.alert('Backup', 'As senhas de backup não coincidem.'); return; }
+    if (password !== confirmation) { alerts.alert('Backup', 'As senhas de backup não coincidem.'); return; }
     setBusy(true);
     let file: File | null = null;
     try {
@@ -47,7 +49,7 @@ export default function BackupScreen() {
       const now = new Date().toLocaleString('pt-BR');
       await SecureStore.setItemAsync('guardian.lastBackup', now);
       setLastBackup(now); setPassword(''); setConfirmation('');
-    } catch (e) { Alert.alert('Backup', e instanceof Error ? e.message : 'Não foi possível exportar.'); }
+    } catch (e) { alerts.alert('Backup', e instanceof Error ? e.message : 'Não foi possível exportar.'); }
     finally { if (file) try { file.delete(); } catch {}; setBusy(false); }
   };
   const chooseTxt = async () => {
@@ -57,14 +59,14 @@ export default function BackupScreen() {
       if (new TextEncoder().encode(text).length > MAX_IMPORT_BYTES || text.includes('\uFFFD'))
         throw new Error('Arquivo inválido ou não codificado em UTF-8.');
       setTxt(parseLegacyTxt(text, records)); setImported(null);
-    } catch (e) { Alert.alert('Importação TXT', e instanceof Error ? e.message : 'Arquivo inválido.'); }
+    } catch (e) { alerts.alert('Importação TXT', e instanceof Error ? e.message : 'Arquivo inválido.'); }
     finally { setBusy(false); }
   };
   const chooseBackup = async () => {
     setBusy(true);
     try { const text = await select(); if (text === null) return;
       setImported(importBackup(text, password)); setTxt(null);
-    } catch (e) { Alert.alert('Importação', e instanceof Error ? e.message : 'Backup inválido.'); }
+    } catch (e) { alerts.alert('Importação', e instanceof Error ? e.message : 'Backup inválido.'); }
     finally { setBusy(false); }
   };
   const merge = (incoming: Credential[]): Credential[] => {
@@ -87,8 +89,8 @@ export default function BackupScreen() {
       id: Crypto.randomUUID(), favorite: false, createdAt: now, updatedAt: now,
       passwordUpdatedAt: now }));
     setBusy(true);
-    try { await replaceRecords(merge(incoming)); setTxt(null); Alert.alert('Importação concluída'); }
-    catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
+    try { await replaceRecords(merge(incoming)); setTxt(null); alerts.alert('Importação concluída'); }
+    catch { alerts.alert('Erro', 'Nenhuma alteração foi salva.'); }
     finally { setBusy(false); }
   };
   const confirmBackup = async (replace: boolean) => {
@@ -97,8 +99,8 @@ export default function BackupScreen() {
     try {
       if (replace) await stepUp();
       await replaceRecords(replace ? imported : merge(imported));
-      setImported(null); setPassword(''); Alert.alert('Backup restaurado');
-    } catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
+      setImported(null); setPassword(''); alerts.alert('Backup restaurado');
+    } catch { alerts.alert('Erro', 'Nenhuma alteração foi salva.'); }
     finally { setBusy(false); }
   };
   return <Screen title="Backup" subtitle="Uma cópia segura, sob seu controle.">
@@ -126,7 +128,7 @@ export default function BackupScreen() {
       <DuplicateChoices value={policy} onChange={setPolicy} />
       <Button title="Mesclar backup" disabled={busy} onPress={() => confirmBackup(false)} />
       <Button title="Substituir todas as credenciais" danger disabled={busy} onPress={() =>
-        Alert.alert('Substituir o cofre?', 'Faça um backup do cofre atual antes de substituir. Esta ação exige autenticação.', [
+        alerts.alert('Substituir o cofre?', 'Faça um backup do cofre atual antes de substituir. Esta ação exige autenticação.', [
           { text: 'Cancelar', style: 'cancel' }, { text: 'Substituir', style: 'destructive', onPress: () => confirmBackup(true) },
         ])} />
       <Button title="Cancelar" secondary onPress={() => setImported(null)} /></Card> : null}
