@@ -2,7 +2,7 @@ import type { ExpoConfig } from 'expo/config';
 
 const production = process.env.EAS_BUILD_PROFILE === 'production';
 const config: ExpoConfig = {
-  name: 'Ciclope Guardian', slug: 'ciclope-guardian', version: '1.1.0',
+  name: 'Ciclope Guardian', slug: 'ciclope-guardian', owner: 'raphael.tw22', version: '1.1.0',
   platforms: ['android'],
   scheme: 'ciclopeguardian', orientation: 'portrait', userInterfaceStyle: 'dark',
   icon: './assets/images/icon.png',
@@ -24,5 +24,6 @@ const config: ExpoConfig = {
     ['expo-build-properties', { android: { minSdkVersion: 30 }, ios: { deploymentTarget: '16.4' } }],
     ['expo-splash-screen', { backgroundColor: '#0B090D', image: './assets/images/splash-icon.png', imageWidth: 180 }]],
   experiments: { typedRoutes: true },
+  extra: { eas: { projectId: 'd22c8037-c46c-469f-92a3-3f01f14a1be4' } },
 };
 export default config;
