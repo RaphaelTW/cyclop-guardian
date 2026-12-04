@@ -10,4 +10,4 @@ O repositório fixo https://github.com/RaphaelTW/cyclop-guardian está disponív
 
 `tests/projectSupport.test.ts` valida a chave copiada, ausência de abertura de navegador ao copiar, ordem de bloqueio/abertura, falhas e QR decodificável em tamanhos de tela. O hash do payload do print é usado para detectar alterações de destinatário ou metadados. `tests/supportScreen.test.tsx` valida os controles e a ausência de ações automáticas.
 
-O decodificador jsQR é dependência de desenvolvimento para os testes, sem inclusão no bundle do aplicativo. O gerador do QR foi usado somente no ambiente local de preparação. Nenhum formato do cofre ou backup foi alterado. A funcionalidade está preparada para uma próxima build 2.2.3 / versionCode 4; o APK 2.2.2 publicado não é modificado.
+O decodificador jsQR é dependência de desenvolvimento para os testes, sem inclusão no bundle do aplicativo. O gerador do QR foi usado somente no ambiente local de preparação. Nenhum formato do cofre ou backup foi alterado. A funcionalidade é distribuída no APK 2.2.3 / versionCode 4; o APK histórico 2.2.2 permanece preservado.

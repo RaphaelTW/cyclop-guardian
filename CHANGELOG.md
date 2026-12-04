@@ -2,7 +2,7 @@
 
 ## 2.2.3 — 2026-12-04
 
-Release de código. APK de produção pendente de build e validação; a versão instalável mais recente permanece 2.2.2 até o novo artefato ser anexado.
+Código e APK de produção publicados na release v2.2.3 em 04/12/2026, marcada como latest. Pacote, versão, tamanho, SHA-256 e assinatura verificados; mesmo certificado da 2.2.2, com versionCode 4.
 
 - Alertas nativos do aplicativo no mesmo estilo visual das telas, incluindo cópia, erros, exclusões, backup e atualização.
 - Material Thin inspirado no Puppertino nos cartões, barra inferior e alertas, com blur nativo nos diálogos e alternativa opaca para acessibilidade/dispositivos sem suporte.

@@ -1,5 +1,15 @@
 # Relatório de testes
 
+## Publicação do APK 2.2.3 — 04/12/2026
+
+O mantenedor forneceu `Downloads/raphael/builds/ciclope-guardia_v2-2-3.apk`. O original foi preservado e uma cópia foi publicada como `ciclope-guardian-2.2.3.apk`, acompanhada de `ciclope-guardian-2.2.3.apk.sha256`. A release v2.2.3 foi marcada como latest; a API releases/latest confirmou a tag e os dois ativos.
+
+aapt confirmou pacote com.ciclope.guardian, versionName 2.2.3, versionCode 4 e ausência da flag application-debuggable. apksigner verify passou e o certificado SHA-256 foi comparado diretamente com o APK 2.2.2: `d6d6989fb08035632eed48bed46de38460bfb71b25e69a2761fda940e2893f8c`, igual nas duas versões. O arquivo tem 110.161.143 bytes e SHA-256 `84472344c9f3c42d2b1b4abb1d1da5abe1d783bef149694750b8173ec430d8c7`. Tamanho e digest retornados pelo GitHub conferem com a cópia local; o digest do arquivo de checksum também foi conferido.
+
+O parser real de githubUpdates, executado sobre os metadados públicos da release, aceitou a atualização para instalações 1.1.0 e 2.2.2 e ignorou a mesma versão 2.2.3. `npm run typecheck` e os testes de atualização passaram novamente: 2 suítes e 19 testes. A tag v2.2.3 permanece no commit de código fd46d6c; a publicação do artefato não altera essa referência.
+
+Essas verificações comprovam artefato, assinatura e metadados de distribuição; não substituem testes de instalação, biometria, proteção de captura ou restauração em aparelho físico.
+
 ## Preparação da release de código 2.2.3 — 04/12/2026
 
 Na revisão final para commit/tag/release, `npm run typecheck`, `npm run lint`, `git diff --check` e a suíte completa `npm test -- --silent` passaram: 14 suítes e 67 testes. A configuração Expo resolvida confirmou versão 2.2.3, Android versionCode 4, pacote com.ciclope.guardian e plataforma Android. As verificações de bundle, prebuild e compilação Kotlin da implementação estão registradas abaixo; a preparação da publicação alterou somente a documentação.
