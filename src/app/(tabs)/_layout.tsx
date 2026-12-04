@@ -1,16 +1,17 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
-import { useGuardian } from '@/providers/GuardianProvider';
+import { GuardianTabBar } from '@/components/guardian/TabBar';
 
 export default function TabsLayout() {
-  const { theme } = useGuardian();
-  return <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: theme.primary,
-    tabBarInactiveTintColor: theme.secondaryText, tabBarStyle: {
-      backgroundColor: theme.surface, borderTopColor: theme.divider },
-    tabBarLabelStyle: { fontSize: 12, fontWeight: '600' } }}>
-    <Tabs.Screen name="vault" options={{ title: 'Cofre', tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 23 }}>◉</Text> }} />
-    <Tabs.Screen name="backup" options={{ title: 'Backup', tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 23 }}>▣</Text> }} />
-    <Tabs.Screen name="settings" options={{ title: 'Ajustes', tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 23 }}>⚙</Text> }} />
+  return <Tabs screenOptions={{ headerShown: false }} tabBar={({ state, emitter, navigateToTab, insets }) =>
+    <GuardianTabBar active={state.routes[state.index]?.name} bottomInset={insets.bottom} onNavigate={name => {
+      const route = state.routes.find(route => route.name === name);
+      if (!route) return;
+      const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+      if (state.routes[state.index]?.name !== name && !event.defaultPrevented) navigateToTab(route.key);
+    }} />}>
+    <Tabs.Screen name="vault" options={{ title: 'Cofre' }} />
+    <Tabs.Screen name="backup" options={{ title: 'Backup' }} />
+    <Tabs.Screen name="settings" options={{ title: 'Ajustes' }} />
   </Tabs>;
 }

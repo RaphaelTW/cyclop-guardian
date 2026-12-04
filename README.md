@@ -6,7 +6,7 @@
 
 **Seu cofre. Seu domínio.**
 
-Gerenciador pessoal de senhas para Android, com cofre local e visual dark fantasy.
+Gerenciador pessoal de senhas para Android, com cofre local e interface inspirada no iPhone.
 
 [![Release](https://img.shields.io/github/v/release/RaphaelTW/cyclop-guardian?style=for-the-badge&color=D9A94F&label=release)](https://github.com/RaphaelTW/cyclop-guardian/releases/latest)
 [![Último commit](https://img.shields.io/github/last-commit/RaphaelTW/cyclop-guardian?style=for-the-badge&color=8C2825&label=atualizado)](https://github.com/RaphaelTW/cyclop-guardian/commits/main/)
@@ -22,16 +22,16 @@ Gerenciador pessoal de senhas para Android, com cofre local e visual dark fantas
 
 | Cofre | Aparência | Controle |
 | :--- | :--- | :--- |
-| Cadastro, edição, favoritos, pesquisa e ordenação | Dark Fantasy como tema principal, mais nove alternativas | Bloqueio automático e autenticação nativa |
+| Cadastro, edição, favoritos, pesquisa e ordenação | Claro/escuro automático no estilo iPhone, mais temas opcionais | Bloqueio automático e autenticação nativa |
 | Gerador local de senhas | Ícone e marca do ciclope em pixel art | Importação TXT e backup `.cguardian` criptografado |
 | Dados guardados no dispositivo | Puppertino 2.0.0 empacotado localmente | Consulta e download de atualização pelo próprio app |
 
 ## 📲 Instalar
 
-Baixe o **APK** na [release mais recente](https://github.com/RaphaelTW/cyclop-guardian/releases/latest), quando o arquivo estiver anexado. O instalador Android pedirá sua confirmação. O projeto está configurado apenas para **Android** nesta fase.
+Baixe o **APK 1.1.0** na [release publicada](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v1.1.0). O instalador Android pedirá sua confirmação. O projeto está configurado apenas para **Android** nesta fase.
 
 > [!IMPORTANT]
-> A release `v1.1.0` será criada antes do APK. Quando o build da Expo estiver pronto, o arquivo será anexado com o nome `ciclope-guardian-1.1.0.apk`. Até lá, a release contém o código, e o app não oferece download dessa versão.
+> O APK `ciclope-guardian-1.1.0.apk` e seu SHA-256 foram anexados em 04/12/2026. Ele mantém a aparência original Dark Fantasy. A interface inspirada no iPhone e as alterações recentes de privacidade estão preparadas no código como **2.2.2 / versionCode 3** e precisam de uma nova build com a mesma assinatura antes de serem distribuídas.
 
 ## 🛠️ Gerar o APK na Expo
 
@@ -70,7 +70,7 @@ Para conferir o código: `npm run typecheck`, `npm test` e `npm run lint`.
 
 ## 🔥 Atualizações
 
-Após o desbloqueio, o app consulta a release estável mais recente no GitHub. Também é possível tocar em **Ajustes → Verificar nova versão**. Se houver um APK de versão superior, o app oferece o download. O cofre é bloqueado antes do download.
+O app consulta a release estável mais recente no GitHub somente quando você toca em **Ajustes → Verificar nova versão**. Se houver um APK de versão superior, o app oferece o download. O cofre é bloqueado antes do download.
 
 O APK baixado passa por verificação de **SHA-256, tamanho, pacote, versão e assinatura**. Depois disso, o instalador do Android pede permissão e confirmação. Faça um backup antes de atualizar e **não desinstale** o app antigo.
 
@@ -90,7 +90,8 @@ O APK baixado passa por verificação de **SHA-256, tamanho, pacote, versão e a
 
 - O cofre usa AES-256-GCM e chave protegida pelo Android Keystore.
 - Não há conta, anúncios, telemetria ou sincronização.
-- O cofre funciona offline. A rede serve para consultar releases públicas e baixar o APK após sua autorização; dados do cofre não são enviados.
+- O cofre funciona offline. A rede serve para consultar releases públicas e baixar o APK após ações explícitas suas; não há consulta automática, e dados do cofre não são enviados.
+- A proteção contra capturas começa ativada e pode ser controlada em Ajustes → Segurança. O conteúdo é ocultado ao perder o foco, mesmo com essa opção desativada. No iOS, a proteção usa cobertura durante gravação detectada e interrupções, sem prometer bloqueio de screenshots.
 - Para recuperar o cofre em outro aparelho, guarde um backup `.cguardian` e sua frase-senha separadamente.
 - O TXT legado contém senhas em texto puro fora do app. Remova o arquivo de origem após a importação.
 

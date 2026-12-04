@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, BackHandler, Switch, Text, View } from 'react-native';
+import { Alert, BackHandler, Text, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import * as Crypto from 'expo-crypto';
-import { Button, Card, Field, Label, Screen } from './UI';
+import { Button, Card, Field, Label, Screen, Toggle } from './UI';
 import { Credential, validateCredential } from '@/domain/credential';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { defaultPasswordOptions, estimatedBits, generatePassword, PasswordOptions } from '@/services/password';
@@ -59,7 +59,7 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
     } catch { Alert.alert('Erro', 'Não foi possível salvar no cofre.'); }
     finally { setSaving(false); }
   };
-  return <><Stack.Screen options={{ gestureEnabled: false }} /><Screen title={existing ? 'Editar credencial' : 'Nova credencial'}>
+  return <><Stack.Screen options={{ gestureEnabled: false }} /><Screen title={existing ? 'Editar senha' : 'Nova senha'} onBack={cancel}>
     <Card><Field label="Site ou sistema *" value={name} onChangeText={setName} autoCorrect={false}
       autoCapitalize="words" maxLength={200} />
       <Field label="Usuário ou e-mail *" value={username} onChangeText={setUsername}
@@ -73,8 +73,8 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
       {([['upper', 'Maiúsculas'], ['lower', 'Minúsculas'], ['digits', 'Números'],
         ['symbols', 'Símbolos'], ['excludeAmbiguous', 'Excluir ambíguos']] as const).map(([key, title]) =>
         <View key={key} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Label>{title}</Label><Switch value={options[key]} onValueChange={value => setOption(key, value)}
-            trackColor={{ true: theme.primary }} /></View>)}
+          <View style={{ flex: 1, paddingVertical: 6 }}><Label>{title}</Label></View>
+          <Toggle label={title} value={options[key]} onValueChange={value => setOption(key, value)} /></View>)}
       <Text style={{ color: theme.text, fontSize: 18 }}>{generated || '••••••••'}</Text>
       <Label muted>Força estimada: {estimatedBits(options)} bits</Label>
       <Button title="Gerar novamente" secondary onPress={make} />
@@ -86,7 +86,7 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
       <Field label="Categoria" value={category} onChangeText={setCategory} maxLength={100} />
       <Field label="Observações" value={notes} onChangeText={setNotes} multiline maxLength={10000} />
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Label>Favorito</Label><Switch value={favorite} onValueChange={setFavorite} trackColor={{ true: theme.primary }} />
+        <Label>Favorito</Label><Toggle label="Favorito" value={favorite} onValueChange={setFavorite} />
       </View></Card>
     <Button title={saving ? 'Salvando…' : 'Salvar credencial'} disabled={saving} onPress={save} />
     <Button title="Cancelar" secondary onPress={cancel} />

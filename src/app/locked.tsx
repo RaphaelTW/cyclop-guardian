@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
@@ -15,14 +15,15 @@ export default function LockedScreen() {
   const [preview, setPreview] = useState<Credential[] | null>(null);
   const insets = useSafeAreaInsets();
   useEffect(() => { if (phase === 'LOCKED' && autoUnlockPending) unlock(); }, [phase, autoUnlockPending, unlock]);
-  return <View style={{ flex: 1, backgroundColor: theme.background, paddingTop: insets.top,
-    paddingBottom: insets.bottom, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 18 }}>
+  return <ScrollView style={{ flex: 1, backgroundColor: theme.background }} keyboardShouldPersistTaps="handled"
+    contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 40, paddingBottom: insets.bottom + 40,
+      alignItems: 'center', justifyContent: 'center', paddingHorizontal: 30, gap: 18 }}>
     <Image source={require('../../assets/images/icon.png')} accessibilityLabel="Retrato do Ciclope Guardian com olho vermelho e moldura dourada"
-      style={{ width: 148, height: 148, borderRadius: 24, borderWidth: 2, borderColor: theme.primary }} />
-    <Text style={{ color: theme.text, fontSize: 28, fontWeight: '700' }}>Ciclope Guardian</Text>
-    <Label>Suas senhas. Seu controle. Sua privacidade.</Label>
+      style={{ width: 80, height: 80, borderRadius: 20 }} />
+    <Text style={{ color: theme.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6 }}>Ciclope Guardian</Text>
+    <Label muted>Suas senhas. Seu controle. Sua privacidade.</Label>
     {phase === 'INITIALIZING' || phase === 'AUTHENTICATING' ? <ActivityIndicator color={theme.primary} /> : <>
-      <Text style={{ color: theme.text, fontSize: 17, marginTop: 16 }}>Seu cofre está protegido.</Text>
+      <Text style={{ color: theme.secondaryText, fontSize: 17, marginTop: 20 }}>Seu cofre está bloqueado.</Text>
       {reason ? <Text style={{ color: theme.danger, textAlign: 'center' }}>{reason}</Text> : null}
       {phase === 'KEY_INVALIDATED' ? <>
         <Label muted>O cofre local não pode ser aberto. A recuperação exige um backup .cguardian válido e a frase-senha.</Label>
@@ -56,7 +57,7 @@ export default function LockedScreen() {
           <Button title="Cancelar recuperação" secondary onPress={() => { setPreview(null); setPassword(''); setRecovery(false); }} />
         </View>}
       </> : null}
-      {phase === 'LOCKED' ? <View style={{ width: '100%' }}><Button title="Desbloquear cofre" onPress={unlock} /></View> : null}
+      {phase === 'LOCKED' ? <View style={{ width: '100%', maxWidth: 340 }}><Button title="Desbloquear cofre" icon="finger-print" onPress={unlock} /></View> : null}
     </>}
-  </View>;
+  </ScrollView>;
 }

@@ -1,35 +1,52 @@
 import React from 'react';
-import { Alert, Text } from 'react-native';
+import { Alert, Image, Text, View } from 'react-native';
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Button, Card, Label, Row, Screen } from '@/components/guardian/UI';
+import { Button, Card, Row, Screen, Section } from '@/components/guardian/UI';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { stepUp } from '@/security/guardian';
 import { useUpdates } from '@/providers/UpdateProvider';
+import { Icon } from '@/components/guardian/Icon';
 
 export default function SettingsScreen() {
-  const { records, lock, theme, replaceRecords } = useGuardian();
+  const { records, lock, theme, replaceRecords, themeChoice } = useGuardian();
   const { check, checking } = useUpdates();
+  const appearanceName = themeChoice === 'Sistema' ? 'Automática' : themeChoice === 'Light' ? 'Clara' : themeChoice === 'Dark' ? 'Escura' : themeChoice;
+  const erase = () => Alert.alert('Excluir tudo?', 'Esta ação será permanente. Exporte um backup antes de continuar.', [
+    { text: 'Cancelar', style: 'cancel' },
+    { text: 'Ver backup', onPress: () => router.push('/(tabs)/backup') },
+    { text: 'Excluir tudo', style: 'destructive', onPress: async () => {
+      try { await stepUp(); await replaceRecords([]); Alert.alert('Cofre esvaziado'); }
+      catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
+    } },
+  ]);
   return <Screen title="Ajustes">
-    <Card><Label muted>APARÊNCIA</Label>
-      <Row title="Tema" onPress={() => router.push('/settings/appearance')} />
-      <Row title="Segurança" onPress={() => router.push('/settings/security')} /></Card>
-    <Card><Label muted>ATUALIZAÇÕES ANDROID</Label>
-      <Button title={checking ? 'Verificando…' : 'Verificar nova versão'} disabled={checking} onPress={() => void check()} />
-      <Label muted>O app consulta releases públicas do GitHub e só baixa o APK com sua autorização.</Label></Card>
-    <Card><Label muted>DADOS</Label><Label>{records.length} credenciais no cofre</Label>
-      <Row title="Importar TXT ou backup" onPress={() => router.push('/(tabs)/backup')} />
-      <Row title="Exportar backup" onPress={() => router.push('/(tabs)/backup')} />
-      <Button title="Excluir todas as credenciais" danger onPress={() => Alert.alert('Excluir tudo?',
-        'Esta ação será permanente. Exporte um backup antes de continuar.', [
-          { text: 'Cancelar', style: 'cancel' },
-          { text: 'Ver backup', onPress: () => router.push('/(tabs)/backup') },
-          { text: 'Excluir tudo', style: 'destructive', onPress: async () => {
-            try { await stepUp(); await replaceRecords([]); Alert.alert('Cofre esvaziado'); }
-            catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
-          } },
-        ])} /></Card>
-    <Card><Label muted>SOBRE</Label><Row title="Ciclope Guardian · 1.1.0" onPress={() => router.push('/settings/about')} />
-      <Text style={{ color: theme.secondaryText }}>Suas senhas. Seu controle. Sua privacidade.</Text></Card>
-    <Button title="Bloquear agora" onPress={lock} />
+    <Card><View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <Image source={require('../../../assets/images/icon.png')} accessibilityLabel="Ciclope Guardian"
+        style={{ width: 56, height: 56, borderRadius: 14 }} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={{ color: theme.text, fontSize: 20, fontWeight: '600', letterSpacing: -0.4 }}>Ciclope Guardian</Text>
+        <Text style={{ color: theme.secondaryText, fontSize: 13 }}>{records.length} {records.length === 1 ? 'credencial protegida' : 'credenciais protegidas'}</Text>
+      </View>
+      <Icon name="shield-checkmark" color={theme.success} size={25} />
+    </View></Card>
+    <Section title="Preferências" flush>
+      <Row title="Aparência" detail={appearanceName} icon="contrast-outline" iconColor="#5856D6"
+        onPress={() => router.push('/settings/appearance')} />
+      <Row title="Segurança" icon="lock-closed" iconColor="#007AFF" last onPress={() => router.push('/settings/security')} />
+    </Section>
+    <Section title="Atualizações" flush footer="A consulta ao GitHub acontece somente quando você solicita.">
+      <Row title={checking ? 'Verificando…' : 'Verificar nova versão'} detail={Constants.expoConfig?.version ?? '2.2.2'}
+        icon="arrow-down-circle" iconColor="#34C759" last onPress={() => { if (!checking) void check(); }} />
+    </Section>
+    <Section title="Seus dados" flush footer="O cofre fica neste dispositivo. Exporte um backup para poder recuperá-lo.">
+      <Row title="Importar credenciais" icon="arrow-down" iconColor="#007AFF" onPress={() => router.push('/(tabs)/backup')} />
+      <Row title="Exportar backup" icon="arrow-up" iconColor="#FF9500" onPress={() => router.push('/(tabs)/backup')} />
+      <Row title="Excluir todas as credenciais" icon="trash" iconColor="#FF3B30" danger last onPress={erase} />
+    </Section>
+    <Section flush>
+      <Row title="Sobre o aplicativo" icon="information" iconColor="#8E8E93" last onPress={() => router.push('/settings/about')} />
+    </Section>
+    <Button title="Bloquear agora" icon="lock-closed-outline" secondary onPress={lock} />
   </Screen>;
 }

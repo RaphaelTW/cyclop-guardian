@@ -5,7 +5,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
-import { Button, Card, Field, Label, Screen } from '@/components/guardian/UI';
+import { Button, Card, Field, Label, Screen, SegmentedControl } from '@/components/guardian/UI';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { exportBackup, importBackup } from '@/services/backup';
 import { ImportedRecord, parseLegacyTxt, ImportPreview, MAX_IMPORT_BYTES } from '@/services/importTxt';
@@ -101,7 +101,7 @@ export default function BackupScreen() {
     } catch { Alert.alert('Erro', 'Nenhuma alteração foi salva.'); }
     finally { setBusy(false); }
   };
-  return <Screen title="Backup">
+  return <Screen title="Backup" subtitle="Uma cópia segura, sob seu controle.">
     <Card><Label muted>Última exportação: {lastBackup}</Label>
       <Label>Guarde seu arquivo de backup e sua senha em locais seguros. Sem a senha, não será possível recuperar o conteúdo do backup.</Label></Card>
     <Card><Label>Backup criptografado</Label>
@@ -109,8 +109,8 @@ export default function BackupScreen() {
         secureTextEntry autoCorrect={false} autoCapitalize="none" autoComplete="off" textContentType="none" />
       <Field label="Confirmar frase-senha para exportar" value={confirmation} onChangeText={setConfirmation}
         secureTextEntry autoCorrect={false} autoCapitalize="none" autoComplete="off" textContentType="none" />
-      <Button title="Exportar backup criptografado" disabled={busy} onPress={exportFile} />
-      <Button title="Importar backup criptografado" secondary disabled={busy} onPress={chooseBackup} />
+      <Button title="Exportar backup" icon="share-outline" disabled={busy} onPress={exportFile} />
+      <Button title="Importar backup" icon="arrow-down-outline" secondary disabled={busy} onPress={chooseBackup} />
       <Label muted>A frase-senha é independente do desbloqueio do celular.</Label></Card>
     <Card><Label>Arquivo legado TXT</Label><Button title="Importar arquivo TXT" secondary disabled={busy} onPress={chooseTxt} />
       <Label muted>O TXT original permanece sem criptografia fora do aplicativo. Apague-o com segurança após importar.</Label></Card>
@@ -136,11 +136,9 @@ export default function BackupScreen() {
 }
 
 function DuplicateChoices({ value, onChange }: { value: DuplicatePolicy; onChange: (x: DuplicatePolicy) => void }) {
-  const { theme } = useGuardian();
   return <View style={{ gap: 8 }}><Label>Duplicidades</Label>
-    {([['skip', 'Ignorar'], ['update', 'Atualizar existentes'], ['keep', 'Manter ambas']] as const).map(([key, title]) =>
-      <Text key={key} accessibilityRole="button" onPress={() => onChange(key)}
-        style={{ color: value === key ? theme.primary : theme.text, padding: 8 }}>
-        {value === key ? '◉' : '○'} {title}</Text>)}
+    <SegmentedControl value={value} onChange={onChange} label="Política de duplicidades" options={[
+      { value: 'skip', label: 'Ignorar' }, { value: 'update', label: 'Atualizar' }, { value: 'keep', label: 'Manter ambas' },
+    ]} />
   </View>;
 }

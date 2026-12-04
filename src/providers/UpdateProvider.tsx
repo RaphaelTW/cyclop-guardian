@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { Alert, Modal, Platform, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useGuardian } from './GuardianProvider';
@@ -12,16 +12,15 @@ const Context = createContext<{ check(): Promise<void>; checking: boolean }>({
 });
 
 export function UpdateProvider({ children }: React.PropsWithChildren) {
-  const { phase: vaultPhase, theme, lock } = useGuardian();
+  const { theme, lock } = useGuardian();
   const [release, setRelease] = useState<AppUpdate | null>(null);
   const [step, setStep] = useState<'available' | 'downloading' | 'downloaded'>('available');
   const [visible, setVisible] = useState(false);
   const [checking, setChecking] = useState(false);
-  const checked = useRef(false);
   const busy = useRef(false);
-  const installed = Constants.expoConfig?.version ?? '1.1.0';
+  const installed = Constants.expoConfig?.version ?? '2.2.2';
 
-  const check = useCallback(async (manual = true) => {
+  const check = useCallback(async () => {
     if (Platform.OS !== 'android' || busy.current) return;
     busy.current = true;
     setChecking(true);
@@ -31,23 +30,16 @@ export function UpdateProvider({ children }: React.PropsWithChildren) {
         setRelease(next);
         setStep('available');
         setVisible(true);
-      } else if (manual) {
+      } else {
         Alert.alert('Atualizações', 'Não há versão mais recente com APK disponível.');
       }
     } catch {
-      if (manual) Alert.alert('Atualizações', 'Não foi possível consultar o GitHub. Tente novamente mais tarde.');
+      Alert.alert('Atualizações', 'Não foi possível consultar o GitHub. Tente novamente mais tarde.');
     } finally {
       busy.current = false;
       setChecking(false);
     }
   }, [installed]);
-
-  useEffect(() => {
-    if (vaultPhase === 'UNLOCKED' && !checked.current) {
-      checked.current = true;
-      void check(false);
-    }
-  }, [vaultPhase, check]);
 
   const download = async () => {
     if (!release || !updater || busy.current) return;
@@ -77,7 +69,7 @@ export function UpdateProvider({ children }: React.PropsWithChildren) {
     }
   };
 
-  return <Context.Provider value={{ check: () => check(true), checking }}>
+  return <Context.Provider value={{ check, checking }}>
     {children}
     <Modal visible={visible} transparent animationType="fade" onRequestClose={() => { if (step !== 'downloading') setVisible(false); }}>
       <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#000000CC' }}>

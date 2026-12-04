@@ -13,13 +13,13 @@ export interface Tokens {
 const core = (background: string, surface: string, primary: string, dark = false,
   gradient: [string, string] = [primary, primary]): Tokens => ({
   background, surface, secondarySurface: dark ? '#2C2C2E' : '#F7F7FA',
-  primary, onPrimary: dark ? '#07111E' : '#FFFFFF', onDanger: dark ? '#07111E' : '#FFFFFF',
+  primary, onPrimary: '#FFFFFF', onDanger: '#FFFFFF',
   secondary: dark ? '#90C2FF' : '#58657C', accent: primary,
-  text: dark ? '#FFFFFF' : '#111318', secondaryText: dark ? '#D1D1D6' : '#4C5260',
-  tertiaryText: dark ? '#A1A1AA' : '#686E78', border: dark ? '#44444A' : '#D2D4DA',
-  divider: dark ? '#38383D' : '#E4E5EA', success: dark ? '#32D583' : '#16834B',
-  warning: dark ? '#FFC269' : '#9C5C00', danger: dark ? '#FF6961' : '#C52D35',
-  input: surface, shadow: '#000000', gradient, dark,
+  text: dark ? '#FFFFFF' : '#1C1C1E', secondaryText: dark ? '#98989D' : '#6C6C70',
+  tertiaryText: '#8E8E93', border: dark ? '#38383A' : '#D1D1D6',
+  divider: dark ? 'rgba(84,84,88,0.65)' : 'rgba(60,60,67,0.18)', success: dark ? '#30D158' : '#34C759',
+  warning: dark ? '#FF9F0A' : '#FF9500', danger: dark ? '#FF453A' : '#FF3B30',
+  input: dark ? '#2C2C2E' : '#F2F2F7', shadow: '#000000', gradient, dark,
 });
 
 export const themes: Record<ThemeName, Tokens> = {
@@ -31,8 +31,8 @@ export const themes: Record<ThemeName, Tokens> = {
     divider: '#49372F', success: '#99C590', warning: '#EBC374',
     danger: '#F28D82', input: '#100D11',
   },
-  Light: core('#F2F2F7', '#FFFFFF', '#006CE0'),
-  Dark: core('#080809', '#1C1C1E', '#0A84FF', true),
+  Light: core('#F2F2F7', '#FFFFFF', '#007AFF'),
+  Dark: core('#000000', '#1C1C1E', '#0A84FF', true),
   'Aura Light': core('#F1EEFB', '#FFFFFF', '#8050C4'),
   'Aura Dark': core('#15111E', '#241E30', '#BD93F9', true),
   Sunset: core('#FFF0E5', '#FFF9F3', '#C65330'),

@@ -25,7 +25,7 @@ export default function DetailsScreen() {
       catch { Alert.alert('Erro', 'Não foi possível salvar a exclusão.'); }
     } },
   ]);
-  return <Screen title={item.name}>
+  return <Screen title={item.name} onBack={() => router.back()}>
     <Card><Label muted>Usuário ou e-mail</Label><Label>{item.username}</Label>
       <Button title="Copiar usuário" secondary onPress={() => copySensitive(item.username, security.clipboardSeconds * 1000)} /></Card>
     <Card><Label muted>Senha</Label>

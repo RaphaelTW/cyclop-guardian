@@ -3,6 +3,9 @@
 # dependencies
 node_modules/
 
+# Local IDE settings
+.idea/
+
 # Expo
 .expo/
 dist/
@@ -53,3 +56,7 @@ example
 # generated native folders
 /ios
 /android
+
+# Local native module build output
+/modules/guardian-security/android/build/
+/modules/guardian-security/android/.gradle/

@@ -22,7 +22,7 @@ export function GuardianProvider({ children }: { children: React.ReactNode }) {
   const [autoUnlockPending, setAutoUnlockPending] = useState(true);
   const [reason, setReason] = useState('');
   const [records, setRecords] = useState<Credential[]>([]);
-  const [themeChoice, setThemeChoice] = useState<ThemeChoice>('Dark Fantasy');
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>('Sistema');
   const [security, setSecurityState] = useState<SecurityPreferences>(defaultSecurityPreferences);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sessionEpoch = useRef(0);
