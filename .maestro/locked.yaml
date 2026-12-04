@@ -1,7 +1,0 @@
-appId: com.ciclope.guardian
----
-- launchApp
-- assertVisible: "Ciclope Guardian"
-# Cancel the OS authentication prompt before continuing if auto-prompted.
-- assertVisible: "Seu cofre está protegido."
-- assertVisible: "Desbloquear cofre"

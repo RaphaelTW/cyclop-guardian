@@ -2,16 +2,15 @@ plugins {
   id 'com.android.library'
   id 'expo-module-gradle-plugin'
 }
-group = 'com.ciclope.security'
+
+group = 'expo.modules.guardiansecurity'
 version = '1.0.0'
+
+expoModule { v2 true }
+
 android {
-  namespace 'com.ciclope.security'
+  namespace 'expo.modules.guardiansecurity'
   defaultConfig { minSdkVersion 30 }
-  testOptions { unitTests.all { systemProperty 'guardian.vector', file('../../../tests/fixtures/interop.json').absolutePath } }
 }
-dependencies {
-  implementation 'androidx.biometric:biometric:1.1.0'
-  implementation 'org.bouncycastle:bcprov-jdk18on:1.83'
-  testImplementation 'junit:junit:4.13.2'
-  testImplementation 'org.json:json:20250517'
-}
+
+dependencies { implementation project(':expo-modules-core') }

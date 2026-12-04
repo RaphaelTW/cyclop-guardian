@@ -3,7 +3,7 @@
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application>
-    <provider android:name="com.ciclope.security.GuardianUpdateFileProvider" android:authorities="${applicationId}.guardianupdates" android:exported="false" android:grantUriPermissions="true">
+    <provider android:name="expo.modules.guardiansecurity.GuardianUpdateFileProvider" android:authorities="${applicationId}.guardianupdates" android:exported="false" android:grantUriPermissions="true">
       <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/guardian_update_paths"/>
     </provider>
   </application>

@@ -1,44 +1,55 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
 node_modules/
+
+# Expo
 .expo/
-/android/
-/ios/
-**/build/
-**/.gradle/
 dist/
-coverage/
-.vendor/
-modules/guardian-security/vendor/
-*.log
-.env*
+/dist-check/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
 *.jks
-*.keystore
+*.p8
 *.p12
-*.mobileprovision
-*.pem
 *.key
-*.pfx
-*.cer
-*.der
-guardian.previous
-guardian*.pending
-/imports/
-/private/
-/local-data/
-/senhas*
-/passwords*
-/credentials*
-*.cguardian
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# confidential local files
 *.vault
-*.apk
-*.aab
-*.apks
-*.idsig
+*.cguardian
 *.txt
 !examples/import-template.txt
-!requirements.txt
-!assets/puppertino/LICENSE.txt
-!assets/licenses/*.txt
 /teste
-/teste.*
-.DS_Store
-.vscode/
+*.keystore
+*.asc
+.env
+.env.*
+
+# generated native folders
+/ios
+/android

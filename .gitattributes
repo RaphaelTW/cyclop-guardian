@@ -1,0 +1,2 @@
+# Preserve original Puppertino 2.0.0 sources verbatim.
+assets/puppertino/** -whitespace

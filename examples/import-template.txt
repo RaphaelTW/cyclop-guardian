@@ -1,7 +1,7 @@
-Exemplo fictício — Portal de demonstração
-usuario@example.invalid
-Senha Fictícia 🌙 123!
+Servico Exemplo
+usuario-ficticio
+SenhaFicticia@123
 
-Exemplo fictício — Aplicativo de demonstração
-outra-conta@example.invalid
- Outra senha fictícia com espaços 
+Outro Servico
+exemplo@invalid.local
+OutraSenhaFicticia@456

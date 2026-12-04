@@ -1,58 +1,28 @@
 import type { ExpoConfig } from 'expo/config';
 
+const production = process.env.EAS_BUILD_PROFILE === 'production';
 const config: ExpoConfig = {
-  name: 'Ciclope Guardian',
-  slug: 'ciclope-guardian',
-  version: '1.0.0',
-  scheme: 'ciclope-guardian',
-  orientation: 'portrait',
-  userInterfaceStyle: 'automatic',
+  name: 'Ciclope Guardian', slug: 'ciclope-guardian', version: '1.1.0',
+  platforms: ['android'],
+  scheme: 'ciclopeguardian', orientation: 'portrait', userInterfaceStyle: 'dark',
   icon: './assets/images/icon.png',
-  ios: {
-    bundleIdentifier: 'com.ciclope.guardian',
-    supportsTablet: true,
-    infoPlist: {
-      NSFaceIDUsageDescription: 'Autentique para liberar a chave do seu cofre.',
-      UIFileSharingEnabled: false,
-      LSSupportsOpeningDocumentsInPlace: false,
-    },
-  },
-  android: {
-    package: 'com.ciclope.guardian',
-    versionCode: 1,
-    adaptiveIcon: {
-      foregroundImage: './assets/images/adaptive-icon.png',
-      backgroundColor: '#15111E',
-    },
-    permissions: ['USE_BIOMETRIC', 'INTERNET', 'REQUEST_INSTALL_PACKAGES'],
-    blockedPermissions: ['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE', 'SYSTEM_ALERT_WINDOW'],
-  },
-  plugins: [
-    'expo-router',
-    'expo-dev-client',
-    'expo-document-picker',
-    'expo-sharing',
-    'expo-status-bar',
-    'expo-font',
-    'expo-notifications',
-    ['expo-local-authentication', { faceIDPermission: 'Autentique para abrir seu cofre.' }],
-    [
-      'expo-splash-screen',
-      { image: './assets/images/splash.png', imageWidth: 180, backgroundColor: '#15111E' },
+  ios: { bundleIdentifier: 'com.ciclope.guardian', supportsTablet: true,
+    infoPlist: { NSFaceIDUsageDescription: 'Use o Face ID para proteger o cofre de senhas.' } },
+  android: { package: 'com.ciclope.guardian', versionCode: 2, allowBackup: false,
+    blockedPermissions: [
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.VIBRATE',
+      'android.permission.USE_FINGERPRINT',
+      ...(production ? ['android.permission.SYSTEM_ALERT_WINDOW'] : []),
     ],
-    [
-      'expo-build-properties',
-      {
-        android: {
-          minSdkVersion: 30,
-          ...(process.platform === 'win32' ? { cmakeVersion: '3.31.6' } : {}),
-        },
-        ios: { deploymentTarget: '16.4' },
-      },
-    ],
-    './plugins/withGuardian',
-  ],
-  experiments: { typedRoutes: false },
-  extra: { router: {} },
+    permissions: ['INTERNET', 'REQUEST_INSTALL_PACKAGES'],
+    adaptiveIcon: { backgroundColor: '#0B090D', foregroundImage: './assets/images/android-icon-foreground.png' } },
+  updates: { enabled: false },
+  plugins: ['expo-router', 'expo-dev-client', 'expo-document-picker', 'expo-sharing',
+    ['expo-secure-store', { faceIDPermission: 'Use o Face ID para proteger o cofre de senhas.' }],
+    ['expo-build-properties', { android: { minSdkVersion: 30 }, ios: { deploymentTarget: '16.4' } }],
+    ['expo-splash-screen', { backgroundColor: '#0B090D', image: './assets/images/splash-icon.png', imageWidth: 180 }]],
+  experiments: { typedRoutes: true },
 };
 export default config;

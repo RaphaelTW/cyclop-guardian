@@ -1,0 +1,5 @@
+appId: com.ciclope.guardian
+---
+- launchApp
+- assertVisible: "Ciclope Guardian"
+# A autenticação nativa e as operações do cofre exigem um aparelho configurado.
