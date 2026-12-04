@@ -2,13 +2,13 @@ import type { ExpoConfig } from 'expo/config';
 
 const production = process.env.EAS_BUILD_PROFILE === 'production';
 const config: ExpoConfig = {
-  name: 'Ciclope Guardian', slug: 'ciclope-guardian', owner: 'raphael.tw22', version: '2.2.3',
+  name: 'Ciclope Guardian', slug: 'ciclope-guardian', owner: 'raphael.tw22', version: '2.2.4',
   platforms: ['android'],
   scheme: 'ciclopeguardian', orientation: 'portrait', userInterfaceStyle: 'automatic',
   icon: './assets/images/icon.png',
   ios: { bundleIdentifier: 'com.ciclope.guardian', supportsTablet: true,
     infoPlist: { NSFaceIDUsageDescription: 'Use o Face ID para proteger o cofre de senhas.' } },
-  android: { package: 'com.ciclope.guardian', versionCode: 4, allowBackup: false,
+  android: { package: 'com.ciclope.guardian', versionCode: 5, allowBackup: false,
     blockedPermissions: [
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',

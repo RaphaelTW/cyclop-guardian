@@ -35,6 +35,8 @@ Baixe o **APK 2.2.3** na [release publicada](https://github.com/RaphaelTW/cyclop
 
 A [2.2.3](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v2.2.3) inclui alertas no estilo do aplicativo, material Thin e apoio opcional por Pix com QR Code local. O APK assinado está disponível na release e pelo atualizador manual do aplicativo.
 
+O código da [2.2.4](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v2.2.4) adiciona abas flutuantes com vidro nativo, ícones Phosphor locais, campos agrupados e switches no estilo da referência Puppertino. O novo APK está em preparação; a 2.2.3 continua sendo a versão disponível para instalação até a validação e publicação do próximo arquivo assinado.
+
 ## 🛠️ Gerar o APK na Expo
 
 <details>

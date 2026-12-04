@@ -33,18 +33,18 @@ export default function SettingsScreen() {
       <Icon name="shield-checkmark" color={theme.success} size={25} />
     </View></Card>
     <Section title="Preferências" flush>
-      <Row title="Aparência" detail={appearanceName} icon="contrast-outline" iconColor="#5856D6"
+      <Row title="Aparência" detail={appearanceName} icon="contrast-outline" iconColor={theme.dark ? "#6D7CFF" : "#6155F5"}
         onPress={() => router.push('/settings/appearance')} />
-      <Row title="Segurança" icon="lock-closed" iconColor="#007AFF" last onPress={() => router.push('/settings/security')} />
+      <Row title="Segurança" icon="lock-closed" iconColor={theme.primary} last onPress={() => router.push('/settings/security')} />
     </Section>
     <Section title="Atualizações" flush footer="A consulta ao GitHub acontece somente quando você solicita.">
-      <Row title={checking ? 'Verificando…' : 'Verificar nova versão'} detail={Constants.expoConfig?.version ?? '2.2.3'}
-        icon="arrow-down-circle" iconColor="#34C759" last onPress={() => { if (!checking) void check(); }} />
+      <Row title={checking ? 'Verificando…' : 'Verificar nova versão'} detail={Constants.expoConfig?.version ?? '2.2.4'}
+        icon="arrow-down-circle" iconColor={theme.success} last onPress={() => { if (!checking) void check(); }} />
     </Section>
     <Section title="Seus dados" flush footer="O cofre fica neste dispositivo. Exporte um backup para poder recuperá-lo.">
-      <Row title="Importar credenciais" icon="arrow-down" iconColor="#007AFF" onPress={() => router.push('/(tabs)/backup')} />
-      <Row title="Exportar backup" icon="arrow-up" iconColor="#FF9500" onPress={() => router.push('/(tabs)/backup')} />
-      <Row title="Excluir todas as credenciais" icon="trash" iconColor="#FF3B30" danger last onPress={erase} />
+      <Row title="Importar credenciais" icon="arrow-down" iconColor={theme.primary} onPress={() => router.push('/(tabs)/backup')} />
+      <Row title="Exportar backup" icon="arrow-up" iconColor={theme.warning} onPress={() => router.push('/(tabs)/backup')} />
+      <Row title="Excluir todas as credenciais" icon="trash" iconColor={theme.danger} danger last onPress={erase} />
     </Section>
     <Section flush>
       <Row title="Apoiar o projeto" icon="heart" iconColor="#FF2D55" onPress={() => router.push('/settings/support')} />

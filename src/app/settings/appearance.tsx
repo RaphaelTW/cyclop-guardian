@@ -8,9 +8,9 @@ import { ThemeChoice, themeNames, themes } from '@/themes/tokens';
 export default function AppearanceScreen() {
   const { themeChoice, setTheme, theme } = useGuardian();
   const standard: { choice: ThemeChoice; title: string; icon: 'contrast-outline' | 'sunny-outline' | 'moon-outline'; color: string }[] = [
-    { choice: 'Sistema', title: 'Automática', icon: 'contrast-outline', color: '#8E8E93' },
-    { choice: 'Light', title: 'Clara', icon: 'sunny-outline', color: '#FF9500' },
-    { choice: 'Dark', title: 'Escura', icon: 'moon-outline', color: '#5856D6' },
+    { choice: 'Sistema', title: 'Automática', icon: 'contrast-outline', color: theme.dark ? '#98989F' : '#8E8E93' },
+    { choice: 'Light', title: 'Clara', icon: 'sunny-outline', color: theme.warning },
+    { choice: 'Dark', title: 'Escura', icon: 'moon-outline', color: theme.dark ? '#6D7CFF' : '#6155F5' },
   ];
   const extras = themeNames.filter(name => name !== 'Light' && name !== 'Dark');
   return <Screen title="Aparência" onBack={() => router.back()}>

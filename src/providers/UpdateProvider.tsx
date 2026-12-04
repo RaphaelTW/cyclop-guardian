@@ -20,7 +20,7 @@ export function UpdateProvider({ children }: React.PropsWithChildren) {
   const [visible, setVisible] = useState(false);
   const [checking, setChecking] = useState(false);
   const busy = useRef(false);
-  const installed = Constants.expoConfig?.version ?? '2.2.3';
+  const installed = Constants.expoConfig?.version ?? '2.2.4';
 
   const check = useCallback(async () => {
     if (Platform.OS !== 'android' || busy.current) return;

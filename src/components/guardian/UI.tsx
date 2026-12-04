@@ -1,15 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { Icon, IconName } from './Icon';
-import { ThinMaterial } from './Material';
+import { ThinMaterial, useReducedMotion } from './Material';
+import { GlassMaterial } from './GlassMaterial';
+import { useTabChrome } from './TabChrome';
 
 export function Screen({ title, subtitle, children, scroll = true, action, onBack }:
   React.PropsWithChildren<{ title: string; subtitle?: string; scroll?: boolean; action?: React.ReactNode; onBack?: () => void }>) {
   const { theme } = useGuardian();
   const insets = useSafeAreaInsets();
-  const body = <View style={{ paddingHorizontal: 20, paddingBottom: Math.max(28, insets.bottom), gap: 22 }}>
+  const chrome = useTabChrome();
+  const body = <View style={{ paddingHorizontal: 20, paddingBottom: Math.max(28, insets.bottom, chrome?.bottomPadding ?? 0), gap: 22 }}>
     {onBack ? <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={onBack}
       hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: 44, marginLeft: -8 }}>
       <Icon name="chevron-back" color={theme.primary} size={27} />
@@ -41,37 +44,74 @@ export function Button({ title, onPress, secondary = false, danger = false, disa
   { title: string; onPress: () => void; secondary?: boolean; danger?: boolean; disabled?: boolean; icon?: IconName }) {
   const { theme } = useGuardian();
   const color = secondary ? (danger ? theme.danger : theme.primary) : danger ? theme.onDanger : theme.onPrimary;
-  return <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityState={{ disabled }}
-    disabled={disabled} onPress={onPress} style={({ pressed }) => ({ minHeight: 50, borderRadius: 14,
-      flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', padding: 12,
-      opacity: disabled ? 0.4 : pressed ? 0.65 : 1,
-      backgroundColor: secondary ? theme.secondarySurface : danger ? theme.danger : theme.primary })}>
+  const content = <>
     {icon ? <Icon name={icon} size={21} color={color} /> : null}
     <Text style={{ color, fontSize: 17, fontWeight: '600', letterSpacing: -0.3, textAlign: 'center' }}>{title}</Text>
+  </>;
+  return <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityState={{ disabled }}
+    disabled={disabled} onPress={onPress} style={({ pressed }) => ({ minHeight: 48, borderRadius: 26,
+      flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', padding: 12,
+      opacity: disabled ? 0.4 : pressed ? 0.65 : 1,
+      backgroundColor: secondary ? 'transparent' : danger ? theme.danger : theme.primary })}>
+    {secondary ? <GlassMaterial pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 26 }} /> : null}
+    {content}
   </Pressable>;
+}
+
+const GroupedField = createContext(false);
+export function FieldGroup({ children }: React.PropsWithChildren) {
+  const { theme } = useGuardian();
+  return <GroupedField.Provider value><View style={{ borderRadius: 26, overflow: 'hidden', backgroundColor: theme.surface }}>
+    {React.Children.toArray(children).map((child, index) => <View key={index}>
+      {index ? <View style={{ marginHorizontal: 16, height: StyleSheet.hairlineWidth, backgroundColor: theme.divider }} /> : null}
+      {child}
+    </View>)}
+  </View></GroupedField.Provider>;
 }
 
 export function Field({ label, ...props }: TextInputProps & { label: string }) {
   const { theme } = useGuardian();
+  const grouped = useContext(GroupedField);
+  const [focused, setFocused] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const input = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const canClear = (focused || clearing) && !!props.value && !!props.onChangeText && !props.secureTextEntry && props.editable !== false;
+  const field = <View style={{ flexDirection: 'row', alignItems: props.multiline ? 'flex-start' : 'center',
+    minHeight: grouped ? 52 : 44, borderRadius: grouped ? 0 : 13,
+    paddingHorizontal: grouped ? 16 : 13, backgroundColor: grouped ? 'transparent' : theme.input }}>
+    <TextInput {...props} ref={input} accessibilityLabel={props.accessibilityLabel ?? label}
+      placeholder={props.placeholder ?? label} placeholderTextColor={theme.fieldPlaceholder}
+      clearButtonMode="never" onFocus={event => { setFocused(true); props.onFocus?.(event); }}
+      onBlur={event => { setFocused(false); props.onBlur?.(event); }}
+      selectionColor={theme.primary} underlineColorAndroid="transparent"
+      style={[{ flex: 1, minWidth: 0, minHeight: props.multiline ? 96 : grouped ? 52 : 44, paddingVertical: 12,
+        color: theme.text, fontSize: 17, fontWeight: '500', letterSpacing: -0.43,
+        textAlignVertical: props.multiline ? 'top' : 'center' }, props.style]} />
+    {canClear ? <Pressable accessibilityRole="button" accessibilityLabel={`Limpar ${label}`} hitSlop={3}
+      onPointerDown={event => { setClearing(true); event.preventDefault(); }} onTouchStart={() => setClearing(true)}
+      onPointerCancel={() => setClearing(false)} onTouchCancel={() => setClearing(false)}
+      onPressIn={() => setClearing(true)} onPressOut={() => setClearing(false)}
+      onPress={() => { setClearing(false); props.onChangeText?.(''); input.current?.focus(); }}
+      style={{ width: 44, minHeight: 44, alignItems: 'flex-end', justifyContent: 'center' }}>
+      <Icon name="close-circle" color={theme.fieldPlaceholder} size={17} />
+    </Pressable> : null}
+  </View>;
+  if (grouped) return field;
   return <View style={{ gap: 7 }}>
     <Text style={{ color: theme.secondaryText, fontSize: 13, fontWeight: '500', marginLeft: 2 }}>{label}</Text>
-    <TextInput {...props} accessibilityLabel={props.accessibilityLabel ?? label} placeholderTextColor={theme.tertiaryText}
-      selectionColor={theme.primary} underlineColorAndroid="transparent"
-      style={[{ minHeight: 46, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 11,
-        backgroundColor: theme.input, color: theme.text, fontSize: 17, letterSpacing: -0.3,
-        textAlignVertical: props.multiline ? 'top' : 'center' }, props.style]} />
+    {field}
   </View>;
 }
 
 export function SearchField({ value, onChangeText }: { value: string; onChangeText(value: string): void }) {
   const { theme } = useGuardian();
   return <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 40, paddingHorizontal: 11,
-    borderRadius: 11, backgroundColor: theme.secondarySurface }}>
+    borderRadius: 22, backgroundColor: theme.input }}>
     <Icon name="search" size={19} color={theme.secondaryText} />
     <TextInput accessibilityLabel="Pesquisar por nome" value={value} onChangeText={onChangeText} placeholder="Buscar"
-      autoCorrect={false} autoCapitalize="none" clearButtonMode="while-editing" selectionColor={theme.primary}
-      placeholderTextColor={theme.secondaryText} underlineColorAndroid="transparent"
-      style={{ flex: 1, minHeight: 40, fontSize: 17, color: theme.text, letterSpacing: -0.3 }} />
+      autoCorrect={false} autoCapitalize="none" clearButtonMode="never" selectionColor={theme.primary}
+    placeholderTextColor={theme.secondaryText} underlineColorAndroid="transparent"
+      style={{ flex: 1, minHeight: 44, fontSize: 17, color: theme.text, letterSpacing: -0.43 }} />
     {value ? <Pressable accessibilityRole="button" accessibilityLabel="Limpar pesquisa" onPress={() => onChangeText('')} hitSlop={13}>
       <Icon name="close-circle" color={theme.secondaryText} size={19} />
     </Pressable> : null}
@@ -79,7 +119,7 @@ export function SearchField({ value, onChangeText }: { value: string; onChangeTe
 }
 
 export function Card({ children, flush = false }: React.PropsWithChildren<{ flush?: boolean }>) {
-  return <ThinMaterial style={{ borderRadius: 14,
+  return <ThinMaterial style={{ borderRadius: 26,
     padding: flush ? 0 : 16, gap: flush ? 0 : 14 }}>{children}</ThinMaterial>;
 }
 
@@ -94,7 +134,7 @@ export function Section({ title, footer, children, flush = false }:
   </View>;
 }
 
-export function Row({ title, detail, onPress, icon, iconColor = '#007AFF', last = false, selected = false, danger = false }:
+export function Row({ title, detail, onPress, icon, iconColor = '#0088FF', last = false, selected = false, danger = false }:
   { title: string; detail?: string; onPress: () => void; icon?: IconName; iconColor?: string; last?: boolean; selected?: boolean; danger?: boolean }) {
   const { theme } = useGuardian();
   return <Pressable accessibilityRole="button" accessibilityState={selected ? { selected } : undefined}
@@ -113,21 +153,35 @@ export function Row({ title, detail, onPress, icon, iconColor = '#007AFF', last 
 export function Toggle({ value, onValueChange, label, disabled = false }:
   { value: boolean; onValueChange(value: boolean): void; label: string; disabled?: boolean }) {
   const { theme } = useGuardian();
+  const reducedMotion = useReducedMotion();
+  const [pressed, setPressed] = useState(false);
   const [progress] = useState(() => new Animated.Value(value ? 1 : 0));
+  const [pressProgress] = useState(() => new Animated.Value(0));
   useEffect(() => {
-    const animation = Animated.timing(progress, { toValue: value ? 1 : 0, duration: 160, useNativeDriver: true,
+    const animation = Animated.timing(progress, { toValue: value ? 1 : 0, duration: reducedMotion ? 0 : 200, useNativeDriver: true,
       isInteraction: false });
     animation.start();
     return () => animation.stop();
-  }, [progress, value]);
+  }, [progress, value, reducedMotion]);
+  useEffect(() => {
+    const animation = Animated.timing(pressProgress, { toValue: pressed && !disabled ? 1 : 0,
+      duration: reducedMotion ? 0 : 140, useNativeDriver: true });
+    animation.start(); return () => animation.stop();
+  }, [pressProgress, pressed, disabled, reducedMotion]);
   return <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked: value, disabled }}
     aria-checked={value} aria-disabled={disabled}
-    hitSlop={7} disabled={disabled} onPress={() => onValueChange(!value)}
-    style={{ width: 51, height: 31, borderRadius: 16, padding: 2, backgroundColor: value ? theme.success : theme.divider,
-      opacity: disabled ? 0.45 : 1 }}>
-    <Animated.View style={{ width: 27, height: 27, borderRadius: 14, backgroundColor: '#FFFFFF',
-      transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
-      boxShadow: '0 2px 4px rgba(0,0,0,0.18)' }} />
+    hitSlop={{ left: 8, right: 8 }} disabled={disabled} onPress={() => onValueChange(!value)}
+    onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}
+    style={{ width: 64, minHeight: 44, flexShrink: 0, justifyContent: 'center', opacity: disabled ? 0.45 : 1 }}>
+    <View style={{ height: 28, borderRadius: 14, backgroundColor: value ? theme.success : theme.switchOff }}>
+      <Animated.View style={{ position: 'absolute', left: 2, top: 2, width: 38, height: 24, borderRadius: 12,
+        backgroundColor: pressed ? 'rgba(255,255,255,0.70)' : '#FFFFFF',
+        borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.9)',
+        transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 22] }) },
+          { scaleX: pressProgress.interpolate({ inputRange: [0, 1], outputRange: [1, 60 / 38] }) },
+          { scaleY: pressProgress.interpolate({ inputRange: [0, 1], outputRange: [1, 40 / 24] }) }],
+        boxShadow: '0 2px 5px rgba(0,0,0,0.16), inset 0 1px 1px rgba(255,255,255,0.9)' }} />
+    </View>
   </Pressable>;
 }
 
@@ -144,15 +198,15 @@ export function ToggleRow({ title, value, onValueChange, last = false }:
 export function SegmentedControl<T extends string | number>({ value, options, onChange, label }:
   { value: T; options: readonly { value: T; label: string }[]; onChange(value: T): void; label: string }) {
   const { theme } = useGuardian();
-  return <View accessibilityRole="tablist" accessibilityLabel={label}
-    style={{ flexDirection: 'row', padding: 3, borderRadius: 10, backgroundColor: theme.secondarySurface }}>
+  return <View style={{ minHeight: 44, justifyContent: 'center' }}><View accessibilityRole="tablist" accessibilityLabel={label}
+    style={{ flexDirection: 'row', padding: 3, borderRadius: 24, backgroundColor: theme.input }}>
     {options.map(option => <Pressable key={option.value} accessibilityRole="tab" accessibilityLabel={option.label}
       accessibilityState={{ selected: option.value === value }} aria-selected={option.value === value}
       onPress={() => onChange(option.value)} hitSlop={{ top: 5, bottom: 5 }}
-      style={{ flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8,
+      style={{ flex: 1, minHeight: 26, alignItems: 'center', justifyContent: 'center', borderRadius: 20,
         backgroundColor: option.value === value ? theme.surface : 'transparent',
         boxShadow: option.value === value ? '0 1px 4px rgba(0,0,0,0.12)' : undefined }}>
       <Text style={{ color: theme.text, fontSize: 13, fontWeight: option.value === value ? '600' : '400', padding: 5 }}>{option.label}</Text>
     </Pressable>)}
-  </View>;
+  </View></View>;
 }

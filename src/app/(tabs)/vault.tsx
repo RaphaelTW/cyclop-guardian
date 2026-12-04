@@ -47,7 +47,7 @@ export default function VaultScreen() {
       <Section flush footer={`${items.length} ${items.length === 1 ? 'credencial' : 'credenciais'}`}>
         {items.map((item, index) => <Pressable key={item.id} accessibilityRole="button"
         accessibilityLabel={`Abrir ${item.name}`} onPress={() => router.push({ pathname: '/credential/details', params: { id: item.id } })}
-        style={({ pressed }) => ({ backgroundColor: pressed ? theme.secondarySurface : theme.surface, paddingLeft: 16 })}>
+        style={({ pressed }) => ({ backgroundColor: pressed ? theme.secondarySurface : 'transparent', paddingLeft: 16 })}>
         <View style={{ minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: 13, paddingRight: 16,
           borderBottomWidth: index === items.length - 1 ? 0 : StyleSheet.hairlineWidth, borderBottomColor: theme.divider }}>
           <View style={{ width: 38, height: 38, borderRadius: 10, backgroundColor: theme.secondarySurface,

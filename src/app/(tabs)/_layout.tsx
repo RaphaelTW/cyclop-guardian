@@ -1,9 +1,12 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { GuardianTabBar } from '@/components/guardian/TabBar';
+import { TabChromeProvider, TabScene } from '@/components/guardian/TabChrome';
 
 export default function TabsLayout() {
-  return <Tabs screenOptions={{ headerShown: false }} tabBar={({ state, emitter, navigateToTab, insets }) =>
+  return <TabChromeProvider><Tabs screenOptions={{ headerShown: false, tabBarStyle: { position: 'absolute' }, tabBarHideOnKeyboard: true }}
+    screenLayout={({ children, route }) => <TabScene name={route.name}>{children}</TabScene>}
+    tabBar={({ state, emitter, navigateToTab, insets }) =>
     <GuardianTabBar active={state.routes[state.index]?.name} bottomInset={insets.bottom} onNavigate={name => {
       const route = state.routes.find(route => route.name === name);
       if (!route) return;
@@ -13,5 +16,5 @@ export default function TabsLayout() {
     <Tabs.Screen name="vault" options={{ title: 'Cofre' }} />
     <Tabs.Screen name="backup" options={{ title: 'Backup' }} />
     <Tabs.Screen name="settings" options={{ title: 'Ajustes' }} />
-  </Tabs>;
+  </Tabs></TabChromeProvider>;
 }

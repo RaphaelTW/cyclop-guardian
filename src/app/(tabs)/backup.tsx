@@ -6,7 +6,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
-import { Button, Card, Field, Label, Screen, SegmentedControl } from '@/components/guardian/UI';
+import { Button, Card, Field, FieldGroup, Label, Screen, SegmentedControl } from '@/components/guardian/UI';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { exportBackup, importBackup } from '@/services/backup';
 import { ImportedRecord, parseLegacyTxt, ImportPreview, MAX_IMPORT_BYTES } from '@/services/importTxt';
@@ -106,14 +106,14 @@ export default function BackupScreen() {
   return <Screen title="Backup" subtitle="Uma cópia segura, sob seu controle.">
     <Card><Label muted>Última exportação: {lastBackup}</Label>
       <Label>Guarde seu arquivo de backup e sua senha em locais seguros. Sem a senha, não será possível recuperar o conteúdo do backup.</Label></Card>
-    <Card><Label>Backup criptografado</Label>
+    <View style={{ gap: 14 }}><Label>Backup criptografado</Label><FieldGroup>
       <Field label="Frase-senha do backup" value={password} onChangeText={setPassword}
         secureTextEntry autoCorrect={false} autoCapitalize="none" autoComplete="off" textContentType="none" />
       <Field label="Confirmar frase-senha para exportar" value={confirmation} onChangeText={setConfirmation}
         secureTextEntry autoCorrect={false} autoCapitalize="none" autoComplete="off" textContentType="none" />
-      <Button title="Exportar backup" icon="share-outline" disabled={busy} onPress={exportFile} />
+      </FieldGroup><Button title="Exportar backup" icon="share-outline" disabled={busy} onPress={exportFile} />
       <Button title="Importar backup" icon="arrow-down-outline" secondary disabled={busy} onPress={chooseBackup} />
-      <Label muted>A frase-senha é independente do desbloqueio do celular.</Label></Card>
+      <Label muted>A frase-senha é independente do desbloqueio do celular.</Label></View>
     <Card><Label>Arquivo legado TXT</Label><Button title="Importar arquivo TXT" secondary disabled={busy} onPress={chooseTxt} />
       <Label muted>O TXT original permanece sem criptografia fora do aplicativo. Apague-o com segurança após importar.</Label></Card>
     {txt ? <Card><Label>Prévia do TXT</Label>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.4 — 2026-12-04
+
+Release de código. O APK de produção aguarda build e validação; a versão instalável mais recente permanece 2.2.3 até o novo artefato ser anexado.
+
+- Barra de abas flutuante no estilo Puppertino Glass, com cápsula compacta, seleção animada, área segura e blur nativo da cena ativa.
+- Ícones Phosphor locais, com versão 2.1.1 e licença MIT preservadas, seguindo a referência de ícones Puppertino.
+- Campos nativos agrupados com separadores, botões arredondados com acabamento de vidro e switches largos com animação de lente ao pressionar.
+- Cores de sistema atualizadas nos temas claro/escuro, respeitando redução de transparência, contraste aumentado e redução de movimento.
+- Android versionCode 5, preservando pacote, assinatura de produção e formatos do cofre/backup. Requer nova build para distribuição.
+
 ## 2.2.3 — 2026-12-04
 
 Código e APK de produção publicados na release v2.2.3 em 04/12/2026, marcada como latest. Pacote, versão, tamanho, SHA-256 e assinatura verificados; mesmo certificado da 2.2.2, com versionCode 4.

@@ -11,7 +11,7 @@ export default function AboutScreen() {
   const alerts = useAlerts();
   const { lock } = useGuardian();
   return <Screen title="Sobre" onBack={() => router.back()}>
-    <Card><Label>Ciclope Guardian · {Constants.expoConfig?.version ?? '2.2.3'}</Label>
+    <Card><Label>Ciclope Guardian · {Constants.expoConfig?.version ?? '2.2.4'}</Label>
       <Label muted>Gerenciador pessoal de senhas para uso offline.</Label></Card>
     <Section title="Projeto" flush>
       <Row title="Repositório no GitHub" icon="logo-github" iconColor="#24292F" onPress={() => {

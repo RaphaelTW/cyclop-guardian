@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, Text, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import * as Crypto from 'expo-crypto';
-import { Button, Card, Field, Label, Screen, Toggle } from './UI';
+import { Button, Card, Field, FieldGroup, Label, Screen, Toggle, ToggleRow } from './UI';
 import { Credential, validateCredential } from '@/domain/credential';
 import { useGuardian } from '@/providers/GuardianProvider';
 import { defaultPasswordOptions, estimatedBits, generatePassword, PasswordOptions } from '@/services/password';
@@ -62,13 +62,13 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
     finally { setSaving(false); }
   };
   return <><Stack.Screen options={{ gestureEnabled: false }} /><Screen title={existing ? 'Editar senha' : 'Nova senha'} onBack={cancel}>
-    <Card><Field label="Site ou sistema *" value={name} onChangeText={setName} autoCorrect={false}
+    <View style={{ gap: 12 }}><FieldGroup><Field label="Site ou sistema *" value={name} onChangeText={setName} autoCorrect={false}
       autoCapitalize="words" maxLength={200} />
       <Field label="Usuário ou e-mail *" value={username} onChangeText={setUsername}
         autoCapitalize="none" autoCorrect={false} autoComplete="off" maxLength={320} />
       <Field label="Senha *" value={password} onChangeText={setPassword} secureTextEntry
         autoCapitalize="none" autoCorrect={false} autoComplete="off" textContentType="none" maxLength={4096} />
-      <Button title="Gerar senha segura" secondary onPress={() => { setGenerator(!generator); if (!generated) make(); }} /></Card>
+      </FieldGroup><Button title="Gerar senha segura" secondary onPress={() => { setGenerator(!generator); if (!generated) make(); }} /></View>
     {generator ? <Card><Label>Gerador de senhas</Label>
       <Field label="Comprimento (8 a 128)" value={String(options.length)} keyboardType="number-pad"
         onChangeText={text => setOption('length', Number(text))} />
@@ -87,13 +87,12 @@ export function CredentialForm({ existing }: { existing?: Credential }) {
       }} />
       <Button title="Utilizar senha" onPress={() => { if (generated) { setPassword(generated); setGenerator(false); setGenerated(''); } }} />
     </Card> : null}
-    <Card><Field label="URL" value={website} onChangeText={setWebsite} autoCapitalize="none"
+    <FieldGroup><Field label="URL" value={website} onChangeText={setWebsite} autoCapitalize="none"
       autoCorrect={false} keyboardType="url" maxLength={2048} />
       <Field label="Categoria" value={category} onChangeText={setCategory} maxLength={100} />
       <Field label="Observações" value={notes} onChangeText={setNotes} multiline maxLength={10000} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Label>Favorito</Label><Toggle label="Favorito" value={favorite} onValueChange={setFavorite} />
-      </View></Card>
+      </FieldGroup>
+    <Card flush><ToggleRow title="Favorito" value={favorite} onValueChange={setFavorite} last /></Card>
     <Button title={saving ? 'Salvando…' : 'Salvar credencial'} disabled={saving} onPress={save} />
     <Button title="Cancelar" secondary onPress={cancel} />
   </Screen></>;

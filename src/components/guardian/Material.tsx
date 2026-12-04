@@ -4,20 +4,24 @@ import { BlurView } from 'expo-blur';
 import { useGuardian } from '@/providers/GuardianProvider';
 
 const ReducedTransparency = createContext(true);
+const ReducedMotion = createContext(true);
+export function useReducedTransparency() { return useContext(ReducedTransparency); }
+export function useReducedMotion() { return useContext(ReducedMotion); }
 
 export function MaterialProvider({ children }: React.PropsWithChildren) {
-  const [preferences, setPreferences] = useState({ transparency: true, contrast: true });
+  const [preferences, setPreferences] = useState({ transparency: true, contrast: true, motion: true });
   useEffect(() => {
     let live = true;
-    const revisions = { transparency: 0, contrast: 0 };
+    const revisions = { transparency: 0, contrast: 0, motion: 0 };
     const change = (key: keyof typeof revisions, value: boolean) => {
       revisions[key]++;
       setPreferences(previous => ({ ...previous, [key]: value }));
     };
     const refresh = () => {
-      const snapshot = { transparency: ++revisions.transparency, contrast: ++revisions.contrast };
+      const snapshot = { transparency: ++revisions.transparency, contrast: ++revisions.contrast, motion: ++revisions.motion };
       const contrast = Platform.OS === 'android' ? AccessibilityInfo.isHighTextContrastEnabled() : AccessibilityInfo.isDarkerSystemColorsEnabled();
-      for (const [key, promise] of [['transparency', AccessibilityInfo.isReduceTransparencyEnabled()], ['contrast', contrast]] as const) {
+      for (const [key, promise] of [['transparency', AccessibilityInfo.isReduceTransparencyEnabled()], ['contrast', contrast],
+        ['motion', AccessibilityInfo.isReduceMotionEnabled()]] as const) {
         promise.then(value => { if (live && revisions[key] === snapshot[key]) {
           setPreferences(previous => ({ ...previous, [key]: value }));
         } }).catch(() => {});
@@ -25,11 +29,14 @@ export function MaterialProvider({ children }: React.PropsWithChildren) {
     };
     const subscriptions = [AccessibilityInfo.addEventListener('reduceTransparencyChanged', value => change('transparency', value)),
       AccessibilityInfo.addEventListener('highTextContrastChanged', value => change('contrast', value)),
+      AccessibilityInfo.addEventListener('reduceMotionChanged', value => change('motion', value)),
       AppState.addEventListener('change', state => { if (state === 'active') refresh(); })];
     refresh();
     return () => { live = false; subscriptions.forEach(subscription => subscription.remove()); };
   }, []);
-  return <ReducedTransparency.Provider value={preferences.transparency || preferences.contrast}>{children}</ReducedTransparency.Provider>;
+  return <ReducedTransparency.Provider value={preferences.transparency || preferences.contrast}>
+    <ReducedMotion.Provider value={preferences.motion}>{children}</ReducedMotion.Provider>
+  </ReducedTransparency.Provider>;
 }
 
 // Puppertino Thin: light #F6F6F6 / 48%, dark black / 20%.

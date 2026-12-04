@@ -1,5 +1,23 @@
 # Relatório de testes
 
+## Preparação da release de código 2.2.4 — 04/12/2026
+
+Na revisão final para commit/tag/release, `npm run typecheck`, `npm run lint`, `git diff --check` e a suíte completa `npm test -- --silent` passaram novamente: 16 suítes e 77 testes. A configuração Expo resolvida confirmou versão 2.2.4, Android versionCode 5, pacote com.ciclope.guardian e plataforma Android. A preparação da publicação atualizou a documentação, sem mudanças adicionais no código já validado abaixo.
+
+O mantenedor gerará o APK pelo perfil production e fornecerá o arquivo para validação de pacote, versão, tamanho, hash e assinatura antes da anexação. A release de código v2.2.4 fica sem APK e sem marcação latest até essa etapa; a última versão instalável permanece 2.2.3. Nenhuma build EAS foi iniciada nesta publicação de código.
+
+## Abas Glass, ícones e formulários 2.2.4 — 04/12/2026
+
+Preparado localmente como 2.2.4 / Android versionCode 5. A versão publicada permanece 2.2.3. Typecheck e lint passaram. A suíte completa passou com 16 suítes e 77 testes; após os ajustes de foco ao limpar um campo e a preservação da barra entre trocas de aba, as 4 suítes afetadas foram reexecutadas, com 22 testes aprovados.
+
+O bundle Hermes Android foi exportado com os 27 SVGs Phosphor locais e o QR Pix; a fonte Ionicons deixou de ser usada pelo componente Icon. O prebuild passou e a configuração nativa foi conferida: com.ciclope.guardian, versionName 2.2.4, versionCode 5 e FLAG_SECURE mantido antes da inicialização do React Native. O lockfile foi comparado ao commit anterior: somente a versão do aplicativo mudou, sem alterações nas versões ou hashes das dependências.
+
+Foram geradas 16 prévias isoladas com dados fictícios em claro/escuro: Cofre, Ajustes, Segurança, formulário, Backup, aviso de cópia, confirmação e atualização. Além da inspeção visual, o navegador verificou busca, favoritos, navegação, tema, switch de captura, layout sem overflow em 320/390 px, última ação rolável acima da barra e limpeza de campo por clique e toque. A interação encontrou e corrigiu uma perda de foco que desmontava o botão de limpar antes da ação.
+
+`glassMaterial.test.tsx` cobre Liquid Glass público quando disponível, fallback sem transparência, Android 11/12 e mudança da fonte de blur conforme a aba ativa. `iosControls.test.tsx` preserva os testes anteriores e cobre campos agrupados, espaços intactos, limpeza explícita, campo protegido/somente leitura, callbacks de foco e ocultação/restauração das abas com o teclado. `iconAssets.test.ts` valida a licença, ausência de scripts/recursos remotos e renderização de todos os SVGs no tamanho das abas.
+
+As prévias usam React Native Web somente com fixtures e aproximação CSS do blur. O renderer nativo de vidro, animações de toque, leitor de tela e teclado precisam de conferência em aparelho. A ramificação iOS usa mocks nas verificações de disponibilidade e ainda não foi compilada ou executada em iPhone. Não foi gerado nem publicado outro APK nesta etapa; é necessária uma nova build assinada para distribuir a 2.2.4.
+
 ## Publicação do APK 2.2.3 — 04/12/2026
 
 O mantenedor forneceu `Downloads/raphael/builds/ciclope-guardia_v2-2-3.apk`. O original foi preservado e uma cópia foi publicada como `ciclope-guardian-2.2.3.apk`, acompanhada de `ciclope-guardian-2.2.3.apk.sha256`. A release v2.2.3 foi marcada como latest; a API releases/latest confirmou a tag e os dois ativos.

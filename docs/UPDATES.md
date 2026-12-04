@@ -17,6 +17,12 @@ Depois que o build terminar, baixe o APK pelo site da Expo. Em novas publicaçõ
 
 ## Estado de distribuição em 04/12/2026
 
+### 2.2.4 / versionCode 5
+
+A tag `v2.2.4` identifica a release de código com abas Glass flutuantes, ícones Phosphor locais, formulários agrupados e switches refinados. O pacote permanece `com.ciclope.guardian`. A release fica pública, sem APK e sem marcação latest até o mantenedor fornecer a nova build assinada; a última versão instalável continua 2.2.3.
+
+O mantenedor iniciará a build com `npx eas-cli@27.11.0 build --platform android --profile production`, preservando as credenciais de produção existentes. Quando fornecer o APK baixado, serão verificados pacote, versionName 2.2.4, versionCode 5, tamanho, SHA-256 e assinatura. Depois da validação, serão anexados `ciclope-guardian-2.2.4.apk` e seu checksum, e a release será marcada como latest. Nenhuma build EAS foi iniciada pela publicação de código.
+
 ### 2.2.3 / versionCode 4
 
 Release com alertas Thin, proteção dos diálogos vinculada à sessão e apoio opcional por Pix/repositório. O pacote continua `com.ciclope.guardian`. A tag `v2.2.3` identifica o commit de código `fd46d6c`. O APK assinado foi fornecido pelo mantenedor, validado e anexado em 04/12/2026; a release está marcada como latest.

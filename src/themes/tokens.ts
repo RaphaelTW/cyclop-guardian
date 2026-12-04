@@ -7,6 +7,7 @@ export interface Tokens {
   secondary: string; accent: string; text: string; secondaryText: string;
   tertiaryText: string; border: string; divider: string; success: string;
   warning: string; danger: string; input: string; shadow: string;
+  fieldPlaceholder: string; switchOff: string;
   gradient: [string, string]; dark: boolean;
 }
 
@@ -15,11 +16,14 @@ const core = (background: string, surface: string, primary: string, dark = false
   background, surface, secondarySurface: dark ? '#2C2C2E' : '#F7F7FA',
   primary, onPrimary: '#FFFFFF', onDanger: '#FFFFFF',
   secondary: dark ? '#90C2FF' : '#58657C', accent: primary,
-  text: dark ? '#FFFFFF' : '#1C1C1E', secondaryText: dark ? '#98989D' : '#6C6C70',
+  text: dark ? '#FFFFFF' : '#000000', secondaryText: dark ? '#98989D' : '#6C6C70',
   tertiaryText: '#8E8E93', border: dark ? '#38383A' : '#D1D1D6',
   divider: dark ? 'rgba(84,84,88,0.65)' : 'rgba(60,60,67,0.18)', success: dark ? '#30D158' : '#34C759',
-  warning: dark ? '#FF9F0A' : '#FF9500', danger: dark ? '#FF453A' : '#FF3B30',
-  input: dark ? '#2C2C2E' : '#F2F2F7', shadow: '#000000', gradient, dark,
+  warning: dark ? '#FF9230' : '#FF8D28', danger: dark ? '#FF4245' : '#FF383C',
+  input: dark ? 'rgba(118,118,128,0.24)' : 'rgba(118,118,128,0.12)',
+  fieldPlaceholder: dark ? 'rgba(235,235,245,0.30)' : 'rgba(60,60,67,0.30)',
+  switchOff: dark ? 'rgba(235,235,245,0.30)' : 'rgba(60,60,67,0.30)',
+  shadow: '#000000', gradient, dark,
 });
 
 export const themes: Record<ThemeName, Tokens> = {
@@ -31,8 +35,8 @@ export const themes: Record<ThemeName, Tokens> = {
     divider: '#49372F', success: '#99C590', warning: '#EBC374',
     danger: '#F28D82', input: '#100D11',
   },
-  Light: core('#F2F2F7', '#FFFFFF', '#007AFF'),
-  Dark: core('#000000', '#1C1C1E', '#0A84FF', true),
+  Light: core('#F2F2F7', '#FFFFFF', '#0088FF'),
+  Dark: core('#000000', '#1C1C1E', '#0091FF', true),
   'Aura Light': core('#F1EEFB', '#FFFFFF', '#8050C4'),
   'Aura Dark': core('#15111E', '#241E30', '#BD93F9', true),
   Sunset: core('#FFF0E5', '#FFF9F3', '#C65330'),
