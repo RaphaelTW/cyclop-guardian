@@ -2,7 +2,7 @@
 
 ## 2.2.2 — 2026-12-04
 
-Código publicado; APK de produção aguardando build e anexação à release.
+Código e APK de produção publicados na release v2.2.2 em 04/12/2026, marcada como latest. Pacote, versão, SHA-256 e assinatura verificados; mesmo certificado da 1.1.0.
 
 - Interface nativa inspirada no iPhone: listas agrupadas, busca, títulos grandes, navegação inferior em cápsula, ícones locais Ionicons, seletores segmentados e switches acessíveis.
 - Aparência automática como padrão, seguindo os modos claro/escuro do dispositivo; temas existentes preservados como alternativas.

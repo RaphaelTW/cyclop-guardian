@@ -28,10 +28,10 @@ Gerenciador pessoal de senhas para Android, com cofre local e interface inspirad
 
 ## 📲 Instalar
 
-Baixe o **APK 1.1.0** na [release publicada](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v1.1.0). O instalador Android pedirá sua confirmação. O projeto está configurado apenas para **Android** nesta fase.
+Baixe o **APK 2.2.2** na [release publicada](https://github.com/RaphaelTW/cyclop-guardian/releases/tag/v2.2.2). O instalador Android pedirá sua confirmação. O projeto está configurado apenas para **Android** nesta fase.
 
 > [!IMPORTANT]
-> O APK `ciclope-guardian-1.1.0.apk` e seu SHA-256 foram anexados em 04/12/2026. Ele mantém a aparência original Dark Fantasy. A interface inspirada no iPhone e as alterações recentes de privacidade estão preparadas no código como **2.2.2 / versionCode 3** e precisam de uma nova build com a mesma assinatura antes de serem distribuídas.
+> O APK `ciclope-guardian-2.2.2.apk` e seu SHA-256 estão disponíveis na release marcada como mais recente. Pacote, versão, tamanho, hash e assinatura foram verificados; a assinatura corresponde à da 1.1.0 e o versionCode passou de 2 para 3. Faça um backup e mantenha a instalação existente para atualizar por cima.
 
 ## 🛠️ Gerar o APK na Expo
 

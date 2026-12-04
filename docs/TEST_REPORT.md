@@ -1,5 +1,11 @@
 # Relatório de testes
 
+## Publicação do APK 2.2.2 — 04/12/2026
+
+O APK fornecido pelo mantenedor foi verificado com aapt e apksigner: com.ciclope.guardian, versionName 2.2.2, versionCode 3 e mesmo certificado SHA-256 da 1.1.0. Assinatura válida e ausência da flag application-debuggable. O SHA-256 local é `7ba83af60c5131ed9df6743f291aeb2393aa460b9b9b540fbd2b7864056fe366`, e o tamanho é 110.076.946 bytes.
+
+APK e checksum foram anexados à release v2.2.2 sob o nome canônico; digest e tamanho do ativo retornado pelo GitHub conferem. O parser real de githubUpdates aceitou a release para instalação 1.1.0 e rejeitou a mesma versão 2.2.2. A API releases/latest confirmou v2.2.2 com os dois ativos. Validação funcional em aparelho permanece pendente; as verificações realizadas são de artefato, assinatura e metadados de atualização.
+
 ## Numeração da próxima versão — 2.2.2
 
 Em 04/12/2026, o mantenedor escolheu 2.2.2 para a próxima publicação, substituindo a numeração planejada 1.2.0 antes de sua distribuição. O versionCode permanece 3, superior ao 2 do APK 1.1.0 publicado. As referências atuais foram sincronizadas sem mudar o formato do cofre/backup ou a versão de dependências. Os resultados abaixo preservam a numeração usada nas execuções anteriores.
